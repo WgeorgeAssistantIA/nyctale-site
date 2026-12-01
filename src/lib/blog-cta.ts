@@ -92,6 +92,12 @@ export const CTA_ARTICLES: Record<string, CtaArticle> = {
       "Nyctale contrôle l'espace libre de votre disque et, en mode administrateur, l'état des fichiers système de Windows, deux causes fréquentes d'une mise à jour qui échoue. Il ne lit pas l'historique de Windows Update.",
   },
 
+  "acheter-un-pc-d-occasion-checklist-de-controle": {
+    titre: "Et si vous le testiez avant d'acheter ?",
+    texte:
+      "Nyctale lit en 19 secondes la santé du disque, l'usure de la batterie et les arrêts brutaux des 30 derniers jours. Il ne voit ni l'écran, ni le clavier, ni la licence : le reste de la checklist reste à faire.",
+  },
+
   // --- EN ---
   "fan-that-never-stops-spinning": {
     titre: "Dust or a program running in the background?",
@@ -172,5 +178,10 @@ export const CTA_ARTICLES: Record<string, CtaArticle> = {
     titre: "What if it isn't the antivirus?",
     texte:
       "Nyctale checks the other suspects in 19 seconds: saturated memory, a nearly full or tired disk, overheating, too many startup programs. You know where to look before touching your protection.",
+  },
+  "buying-a-used-pc-inspection-checklist": {
+    titre: "What if you tested it before buying?",
+    texte:
+      "Nyctale reads disk health, battery wear and the last 30 days of abrupt shutdowns in 19 seconds. It cannot see the screen, the keyboard or the licence: the rest of the checklist is still up to you.",
   },
 };

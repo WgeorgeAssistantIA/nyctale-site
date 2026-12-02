@@ -131,7 +131,7 @@ function Legal() {
       <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-6 py-4">
           <Link to="/" className="flex items-center gap-2">
-            <img src="/nyctale_logo.png" alt="Nyctale" className="h-9 w-9 rounded-lg" />
+            <img src="/nyctale_logo_72.webp" width={72} height={72} alt="Nyctale" className="h-9 w-9 rounded-lg" />
             <span className="text-lg font-semibold tracking-tight">Nyctale</span>
           </Link>
           <div className="inline-flex items-center rounded-full border border-border bg-secondary p-0.5 text-xs font-medium">

@@ -60,7 +60,7 @@ export function SmartScreenDialog({ open, onOpenChange, lang }: SmartScreenDialo
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md sm:max-w-lg">
         <DialogHeader>
-          <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+          <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-accent-text">
             <CheckCircle2 className="h-6 w-6" />
           </div>
           <DialogTitle className="text-center text-xl font-bold">{t.title}</DialogTitle>
@@ -98,7 +98,7 @@ export function SmartScreenDialog({ open, onOpenChange, lang }: SmartScreenDialo
 
           <div className="rounded-lg border border-primary/20 bg-primary/5 p-3.5 text-center">
             <p className="text-xs font-semibold text-foreground flex items-center justify-center gap-1.5">
-              <Store className="h-4 w-4 text-primary" /> {t.storeAltTitle}
+              <Store className="h-4 w-4 text-accent-text" /> {t.storeAltTitle}
             </p>
             <p className="text-xs text-muted-foreground mt-1">{t.storeAltDesc}</p>
             <a

@@ -57,7 +57,7 @@ function BlogIndex() {
       <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-6 py-4">
           <Link to={lang === "en" ? "/en" : "/"} className="flex items-center gap-2">
-            <img src="/nyctale_logo.png" alt="Nyctale" className="h-9 w-9 rounded-lg" />
+            <img src="/nyctale_logo_72.webp" width={72} height={72} alt="Nyctale" className="h-9 w-9 rounded-lg" />
             <span className="text-lg font-semibold tracking-tight">Nyctale</span>
           </Link>
           <div className="inline-flex items-center rounded-full border border-border bg-secondary p-0.5 text-xs font-medium">
@@ -94,7 +94,7 @@ function BlogIndex() {
             >
               <h2 className="text-xl font-semibold tracking-tight">{post.title}</h2>
               <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{post.excerpt}</p>
-              <p className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
+              <p className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent-text">
                 {t.lire} <ArrowRight className="h-3.5 w-3.5" />
                 <span className="ml-2 text-xs font-normal text-muted-foreground">
                   · {post.readMin} {t.minutes}
@@ -114,7 +114,7 @@ function BlogIndex() {
                   to="/blog/$slug"
                   params={{ slug: post.slug }}
                   onClick={() => setLang(post.lang)}
-                  className="text-sm text-muted-foreground hover:text-primary hover:underline underline-offset-4 transition-colors"
+                  className="text-sm text-muted-foreground hover:text-accent-text hover:underline underline-offset-4 transition-colors"
                 >
                   {post.title}
                 </Link>

@@ -360,7 +360,7 @@ function BoutonsAchat({
           onClick={onOpenVideo}
           className="gap-2 bg-background/80 hover:bg-secondary border-border cursor-pointer"
         >
-          <Play className="h-4 w-4 fill-primary text-primary" />
+          <Play className="h-4 w-4 fill-primary text-accent-text" />
           {t.ctaVideo}
         </Button>
       )}
@@ -385,9 +385,9 @@ function PagePro() {
       <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
           <Link to="/" className="flex items-center gap-2">
-            <img src="/nyctale_logo.png" alt="Nyctale" className="h-9 w-9 rounded-lg" />
+            <img src="/nyctale_logo_72.webp" width={72} height={72} alt="Nyctale" className="h-9 w-9 rounded-lg" />
             <span className="text-lg font-semibold tracking-tight max-[359px]:hidden">
-              Nyctale <span className="text-primary">Pro</span>
+              Nyctale <span className="text-accent-text">Pro</span>
             </span>
           </Link>
           <LangToggle lang={lang} setLang={setLang} />
@@ -422,7 +422,7 @@ function PagePro() {
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {t.benefices.map((b) => (
               <Card key={b.titre} className="p-6">
-                <BadgeCheck className="h-7 w-7 text-primary" />
+                <BadgeCheck className="h-7 w-7 text-accent-text" />
                 <h3 className="mt-4 text-lg font-semibold">{b.titre}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{b.texte}</p>
               </Card>
@@ -434,7 +434,7 @@ function PagePro() {
       {/* DEMO VIDEO PRO */}
       <section className="border-t border-border bg-gradient-to-b from-secondary/40 to-background py-16">
         <div className="mx-auto max-w-4xl px-6 text-center">
-          <div className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+          <div className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-accent-text">
             <Play className="h-3.5 w-3.5 fill-current" /> {t.videoSectionBadge}
           </div>
           <h2 className="text-3xl font-bold tracking-tight md:text-4xl">{t.videoSectionTitre}</h2>
@@ -499,7 +499,7 @@ function PagePro() {
           <div className="mt-10 grid gap-6 sm:grid-cols-2">
             {t.terrain.map((item) => (
               <div key={item.texte} className="flex items-start gap-3">
-                <item.icon className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                <item.icon className="mt-0.5 h-5 w-5 shrink-0 text-accent-text" />
                 <p className="text-sm leading-relaxed text-muted-foreground">{item.texte}</p>
               </div>
             ))}
@@ -512,7 +512,7 @@ function PagePro() {
         <div className="mx-auto max-w-md px-6">
           <Card className="border-primary p-8 shadow-lg">
             <div className="flex items-center gap-2">
-              <Wrench className="h-4 w-4 text-primary" />
+              <Wrench className="h-4 w-4 text-accent-text" />
               <h2 className="text-lg font-semibold">{t.tarifTitre}</h2>
             </div>
             <p className="mt-2 text-4xl font-bold">
@@ -522,7 +522,7 @@ function PagePro() {
             <ul className="mt-6 space-y-2 text-sm">
               {t.tarifPoints.map((p) => (
                 <li key={p} className="flex items-start gap-2">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> {p}
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" /> {p}
                 </li>
               ))}
             </ul>

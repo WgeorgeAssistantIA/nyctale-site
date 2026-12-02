@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Activity,
@@ -630,6 +630,13 @@ export function Home({ forceLang }: { forceLang?: Lang } = {}) {
   const [currentLang, setLang] = useLang();
   const [showSmartScreen, setShowSmartScreen] = useState(false);
   const [showVideoDemo, setShowVideoDemo] = useState(false);
+  // Vidéo de fond uniquement sur grand écran (et sans « réduire les animations ») :
+  // sur mobile on garde l'image poster, bien plus légère pour le LCP.
+  const [heroVideo, setHeroVideo] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+    setHeroVideo(mq.matches);
+  }, []);
   const lang = forceLang ?? currentLang;
   const t = T[lang];
 
@@ -644,7 +651,7 @@ export function Home({ forceLang }: { forceLang?: Lang } = {}) {
       <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4 sm:gap-4 sm:px-6">
           <Link to="/" className="flex items-center gap-2">
-            <img src="/nyctale_logo.png" alt="Nyctale" className="h-9 w-9 rounded-lg" />
+            <img src="/nyctale_logo_72.webp" width={72} height={72} alt="Nyctale" className="h-9 w-9 rounded-lg" />
             <span className="text-lg font-semibold tracking-tight max-[359px]:hidden">Nyctale</span>
           </Link>
           <nav className="hidden items-center gap-6 md:flex">
@@ -668,7 +675,7 @@ export function Home({ forceLang }: { forceLang?: Lang } = {}) {
             </a>
             <Link
               to="/pro"
-              className="text-sm font-medium text-primary transition-colors hover:text-primary/80"
+              className="text-sm font-medium text-accent-text transition-colors hover:text-primary/80"
             >
               {t.nav.pro}
             </Link>
@@ -698,22 +705,33 @@ export function Home({ forceLang }: { forceLang?: Lang } = {}) {
 
       {/* HERO */}
       <section className="relative overflow-hidden">
-        <video
+        <img
+          src="/video/hero-poster.jpg"
+          alt=""
+          width={1280}
+          height={720}
+          fetchPriority="high"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover"
-          autoPlay
-          loop
-          muted
-          playsInline
-          poster="/video/hero-poster.jpg"
-        >
-          <source src="/video/hero-loop.webm" type="video/webm" />
-          <source src="/video/hero-loop.mp4" type="video/mp4" />
-        </video>
+        />
+        {heroVideo && (
+          <video
+            className="absolute inset-0 h-full w-full object-cover"
+            autoPlay
+            loop
+            muted
+            playsInline
+            poster="/video/hero-poster.jpg"
+          >
+            <source src="/video/hero-loop.webm" type="video/webm" />
+            <source src="/video/hero-loop.mp4" type="video/mp4" />
+          </video>
+        )}
         <div className="absolute inset-0 bg-background/55" />
 
         <div className="relative mx-auto max-w-4xl px-6 pt-20 pb-16 text-center md:pt-28 md:pb-24">
           <div className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1 text-xs font-medium text-muted-foreground">
-            <ShieldCheck className="h-3.5 w-3.5 text-primary" /> {t.hero.badge}
+            <ShieldCheck className="h-3.5 w-3.5 text-accent-text" /> {t.hero.badge}
           </div>
           <h1 className="text-4xl font-bold tracking-tight md:text-6xl">
             {t.hero.titleLine1}
@@ -743,7 +761,7 @@ export function Home({ forceLang }: { forceLang?: Lang } = {}) {
               }}
               className="h-12 px-6 text-base gap-2 bg-background/80 hover:bg-secondary border-border cursor-pointer"
             >
-              <Play className="h-4 w-4 fill-primary text-primary" />
+              <Play className="h-4 w-4 fill-primary text-accent-text" />
               {t.hero.ctaVideo}
             </Button>
           </div>
@@ -751,7 +769,7 @@ export function Home({ forceLang }: { forceLang?: Lang } = {}) {
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-muted-foreground">
             {t.hero.reassurance.map((item) => (
               <span key={item} className="flex items-center gap-1.5">
-                <Check className="h-3.5 w-3.5 text-primary" /> {item}
+                <Check className="h-3.5 w-3.5 text-accent-text" /> {item}
               </span>
             ))}
           </div>
@@ -782,7 +800,9 @@ export function Home({ forceLang }: { forceLang?: Lang } = {}) {
           <figure className="mx-auto mt-10 max-w-4xl">
             <div className="group relative overflow-hidden rounded-xl border border-border shadow-2xl shadow-primary/20">
               <img
-                src={`/verdict-${lang}.webp`}
+                src={`/verdict-${lang}-960.webp`}
+                srcSet={`/verdict-${lang}-640.webp 640w, /verdict-${lang}-960.webp 960w, /verdict-${lang}.webp ${lang === "fr" ? 1236 : 1140}w`}
+                sizes="(max-width: 900px) 100vw, 896px"
                 alt={t.apercu.alt}
                 width={lang === "fr" ? 1236 : 1140}
                 height={1050}
@@ -821,7 +841,7 @@ export function Home({ forceLang }: { forceLang?: Lang } = {}) {
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {t.problemes.map((p) => (
               <Card key={p.titre} className="p-6">
-                <p.icon className="h-8 w-8 text-primary" />
+                <p.icon className="h-8 w-8 text-accent-text" />
                 <h3 className="mt-4 text-lg font-semibold">{p.titre}</h3>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.texte}</p>
               </Card>
@@ -852,21 +872,21 @@ export function Home({ forceLang }: { forceLang?: Lang } = {}) {
       <section className="border-t border-border bg-secondary/30 py-16">
         <div className="mx-auto grid max-w-5xl gap-8 px-6 md:grid-cols-3 sm:grid-cols-2">
           <div className="flex items-start gap-3">
-            <Lock className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+            <Lock className="mt-0.5 h-5 w-5 shrink-0 text-accent-text" />
             <div>
               <h3 className="font-semibold">{t.confiance.t1}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{t.confiance.d1}</p>
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <MonitorCog className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+            <MonitorCog className="mt-0.5 h-5 w-5 shrink-0 text-accent-text" />
             <div>
               <h3 className="font-semibold">{t.confiance.t2}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{t.confiance.d2}</p>
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+            <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-accent-text" />
             <div>
               <h3 className="font-semibold">{t.confiance.t3}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{t.confiance.d3}</p>
@@ -885,27 +905,27 @@ export function Home({ forceLang }: { forceLang?: Lang } = {}) {
           <ul className="mx-auto mt-10 grid max-w-4xl gap-x-6 gap-y-3 text-sm sm:grid-cols-2 md:grid-cols-3">
             {t.transparence.controles.map((c) => (
               <li key={c} className="flex items-center gap-2">
-                <ListChecks className="h-4 w-4 shrink-0 text-primary" /> {c}
+                <ListChecks className="h-4 w-4 shrink-0 text-accent-text" /> {c}
               </li>
             ))}
           </ul>
           <div className="mt-14 grid gap-6 md:grid-cols-2">
             <Card className="p-6">
               <div className="flex items-center gap-2">
-                <Handshake className="h-5 w-5 text-primary" />
+                <Handshake className="h-5 w-5 text-accent-text" />
                 <h3 className="font-semibold">{t.transparence.engagementsTitre}</h3>
               </div>
               <ul className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
                 {t.transparence.engagements.map((e) => (
                   <li key={e} className="flex items-start gap-2">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> {e}
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" /> {e}
                   </li>
                 ))}
               </ul>
             </Card>
             <Card className="p-6">
               <div className="flex items-center gap-2">
-                <UserRound className="h-5 w-5 text-primary" />
+                <UserRound className="h-5 w-5 text-accent-text" />
                 <h3 className="font-semibold">{t.transparence.quiTitre}</h3>
               </div>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t.transparence.qui}</p>
@@ -913,7 +933,7 @@ export function Home({ forceLang }: { forceLang?: Lang } = {}) {
                 {t.transparence.contact}{" "}
                 <a
                   href="mailto:contact@nyctale.fr"
-                  className="text-primary underline underline-offset-4"
+                  className="text-accent-text underline underline-offset-4"
                 >
                   contact@nyctale.fr
                 </a>
@@ -954,7 +974,7 @@ export function Home({ forceLang }: { forceLang?: Lang } = {}) {
               <ul className="mt-6 space-y-2 text-sm">
                 {t.tarifs.free.pts.map((pt) => (
                   <li key={pt} className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-primary" /> {pt}
+                    <Check className="h-4 w-4 text-accent-text" /> {pt}
                   </li>
                 ))}
               </ul>
@@ -965,7 +985,7 @@ export function Home({ forceLang }: { forceLang?: Lang } = {}) {
               </a>
             </Card>
             <Card className="relative border-primary p-6 shadow-lg shadow-primary/5">
-              <div className="mb-2 inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
+              <div className="mb-2 inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-accent-text">
                 {lang === "fr" ? "Recommandé" : "Recommended"}
               </div>
               <h3 className="text-lg font-semibold">{t.tarifs.mid.titre}</h3>
@@ -974,7 +994,7 @@ export function Home({ forceLang }: { forceLang?: Lang } = {}) {
               <ul className="mt-6 space-y-2 text-sm">
                 {t.tarifs.mid.pts.map((pt) => (
                   <li key={pt} className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-primary" /> {pt}
+                    <Check className="h-4 w-4 text-accent-text" /> {pt}
                   </li>
                 ))}
               </ul>
@@ -993,7 +1013,7 @@ export function Home({ forceLang }: { forceLang?: Lang } = {}) {
             </Card>
             <Card className="p-6">
               <div className="flex items-center gap-2">
-                <Wrench className="h-4 w-4 text-primary" />
+                <Wrench className="h-4 w-4 text-accent-text" />
                 <h3 className="text-lg font-semibold">{t.tarifs.pro.titre}</h3>
               </div>
               <p className="mt-1 text-3xl font-bold">{t.tarifs.pro.prix}</p>
@@ -1001,7 +1021,7 @@ export function Home({ forceLang }: { forceLang?: Lang } = {}) {
               <ul className="mt-6 space-y-2 text-sm">
                 {t.tarifs.pro.pts.map((pt) => (
                   <li key={pt} className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-primary" /> {pt}
+                    <Check className="h-4 w-4 text-accent-text" /> {pt}
                   </li>
                 ))}
               </ul>
@@ -1018,14 +1038,14 @@ export function Home({ forceLang }: { forceLang?: Lang } = {}) {
               </a>
               <a
                 href="https://github.com/WgeorgeAssistantIA/nyctale-downloads/releases/download/v1.0.8/Nyctale-Portable-1.0.8.zip"
-                className="mt-2 block text-center text-xs text-muted-foreground underline hover:text-foreground"
+                className="mt-2 block py-2 text-center text-xs text-muted-foreground underline hover:text-foreground"
                 onClick={trackPortableDownload}
               >
                 {t.tarifs.pro.portable}
               </a>
               <Link
                 to="/pro"
-                className="mt-1 block text-center text-xs text-muted-foreground underline hover:text-foreground"
+                className="mt-1 block py-2 text-center text-xs text-muted-foreground underline hover:text-foreground"
               >
                 {t.tarifs.pro.enSavoirPlus}
               </Link>
@@ -1059,7 +1079,7 @@ export function Home({ forceLang }: { forceLang?: Lang } = {}) {
       {/* TELECHARGEMENT */}
       <section id="telecharger" className="border-t border-border bg-secondary/30 py-20">
         <div className="mx-auto max-w-2xl px-6 text-center">
-          <Activity className="mx-auto h-10 w-10 text-primary" />
+          <Activity className="mx-auto h-10 w-10 text-accent-text" />
           <h2 className="mt-4 text-3xl font-bold tracking-tight">{t.telecharger.titre}</h2>
           <p className="mt-3 text-muted-foreground">{t.telecharger.sous}</p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -1115,31 +1135,31 @@ export function Home({ forceLang }: { forceLang?: Lang } = {}) {
       <footer className="border-t border-border py-10">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 text-sm text-muted-foreground sm:flex-row">
           <div className="flex items-center gap-2">
-            <img src="/nyctale_logo.png" alt="Nyctale" className="h-6 w-6 rounded" />
+            <img src="/nyctale_logo_72.webp" width={72} height={72} alt="Nyctale" className="h-6 w-6 rounded" />
             <span>{t.footer.tagline}</span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-            <Link to="/pro" className="hover:text-foreground transition-colors">
+            <Link to="/pro" className="inline-block py-2 hover:text-foreground transition-colors">
               Nyctale Pro
             </Link>
-            <Link to="/diagnostic-crash-pc" className="hover:text-foreground transition-colors">
+            <Link to="/diagnostic-crash-pc" className="inline-block py-2 hover:text-foreground transition-colors">
               {lang === "fr" ? "Diagnostic Crash & Écran Bleu" : "PC Crash & BSOD Diagnostic"}
             </Link>
-            <Link to="/blog" className="hover:text-foreground transition-colors">
+            <Link to="/blog" className="inline-block py-2 hover:text-foreground transition-colors">
               {t.nav.blog}
             </Link>
-            <Link to="/terms" className="hover:text-foreground transition-colors">
+            <Link to="/terms" className="inline-block py-2 hover:text-foreground transition-colors">
               {t.footer.terms}
             </Link>
-            <Link to="/legal" className="hover:text-foreground transition-colors">
+            <Link to="/legal" className="inline-block py-2 hover:text-foreground transition-colors">
               {t.footer.legal}
             </Link>
-            <Link to="/privacy" className="hover:text-foreground transition-colors">
+            <Link to="/privacy" className="inline-block py-2 hover:text-foreground transition-colors">
               {t.footer.privacy}
             </Link>
             <a
               href="mailto:contact@nyctale.fr"
-              className="hover:text-foreground transition-colors"
+              className="inline-block py-2 hover:text-foreground transition-colors"
             >
               {t.footer.contact}
             </a>
@@ -1215,7 +1235,7 @@ export function Home({ forceLang }: { forceLang?: Lang } = {}) {
           >
             <img
               src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light"
-              alt="Launched on Fazier"
+              alt="Launched on Fazier" width={103} height={44}
               className="h-10 w-auto"
               loading="lazy"
             />

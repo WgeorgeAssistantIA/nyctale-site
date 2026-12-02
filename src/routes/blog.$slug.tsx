@@ -17,7 +17,7 @@ function renderInline(text: string): ReactNode[] {
         key={i}
         href={m[2]}
         {...(externe ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        className="text-primary underline underline-offset-4 hover:no-underline"
+        className="text-accent-text underline underline-offset-4 hover:no-underline"
       >
         {m[1]}
       </a>
@@ -185,13 +185,13 @@ function BlogArticle() {
       <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-6 py-4">
           <Link to={article.lang === "en" ? "/en" : "/"} className="flex items-center gap-2">
-            <img src="/nyctale_logo.png" alt="Nyctale" className="h-9 w-9 rounded-lg" />
+            <img src="/nyctale_logo_72.webp" width={72} height={72} alt="Nyctale" className="h-9 w-9 rounded-lg" />
             <span className="text-lg font-semibold tracking-tight">Nyctale</span>
           </Link>
           <div className="flex items-center gap-3">
             <Link
               to={article.lang === "en" ? "/en" : "/"}
-              className="hidden rounded-full border border-primary/40 bg-primary/10 px-3.5 py-1.5 text-xs font-medium text-primary transition hover:bg-primary hover:text-primary-foreground sm:inline-flex"
+              className="hidden rounded-full border border-primary/40 bg-primary/10 px-3.5 py-1.5 text-xs font-medium text-accent-text transition hover:bg-primary hover:text-primary-foreground sm:inline-flex"
             >
               {t.headerCta}
             </Link>
@@ -332,7 +332,7 @@ function BlogArticle() {
                     <Link
                       to="/blog/$slug"
                       params={{ slug: a.slug }}
-                      className="text-primary underline-offset-4 hover:underline"
+                      className="text-accent-text underline-offset-4 hover:underline"
                     >
                       {a.title}
                     </Link>

@@ -1,3 +1,4 @@
+@import "@fontsource-variable/plus-jakarta-sans";
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
@@ -16,6 +17,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-accent-text: #a97cf5; /* violet clair pour le TEXTE (AA sur fond/carte sombres) */
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -33,7 +35,7 @@
   --color-brand-deep: var(--brand-deep);
   --color-energy: var(--energy);
   --color-energy-foreground: var(--energy-foreground);
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --animate-fade-in: fade-in 0.7s ease-out both;
   --animate-fade-up: fade-up 0.7s ease-out both;
 }

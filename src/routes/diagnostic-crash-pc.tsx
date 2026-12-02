@@ -365,7 +365,7 @@ function DiagnosticCrashPc() {
       <header className="sticky top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
           <Link to="/" className="flex items-center gap-2.5">
-            <img src="/nyctale_logo.png" alt="Nyctale" className="h-8 w-8 rounded-lg" />
+            <img src="/nyctale_logo_72.webp" width={72} height={72} alt="Nyctale" className="h-8 w-8 rounded-lg" />
             <span className="text-lg font-bold tracking-tight">Nyctale</span>
           </Link>
           <div className="flex items-center gap-2">
@@ -439,7 +439,7 @@ function DiagnosticCrashPc() {
             {t.codes.map((c, i) => (
               <div key={i} className="rounded-xl border border-border bg-card/60 p-5 shadow-sm">
                 <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider mb-2">
-                  <span className="rounded bg-primary/10 px-2 py-0.5 text-primary">{c.code}</span>
+                  <span className="rounded bg-primary/10 px-2 py-0.5 text-accent-text">{c.code}</span>
                   <span className="text-muted-foreground">{c.source}</span>
                 </div>
                 <h3 className="font-semibold text-foreground text-sm sm:text-base">{c.titre}</h3>
@@ -457,7 +457,7 @@ function DiagnosticCrashPc() {
             {t.steps.map((st, i) => (
               <div key={i} className="rounded-xl border border-border bg-card/40 p-5">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 text-xs font-bold text-primary">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 text-xs font-bold text-accent-text">
                     {st.num}
                   </span>
                   <h3 className="font-semibold text-foreground text-sm sm:text-base">{st.titre}</h3>
@@ -494,7 +494,7 @@ function DiagnosticCrashPc() {
                           j === 0
                             ? "font-medium text-foreground"
                             : j === 1
-                            ? "text-primary font-semibold"
+                            ? "text-accent-text font-semibold"
                             : "text-muted-foreground"
                         }`}
                       >
@@ -510,7 +510,7 @@ function DiagnosticCrashPc() {
 
         {/* SECTION 4 : PRO BANNER */}
         <section className="mt-14 rounded-2xl border border-primary/30 bg-primary/5 p-6 sm:p-8">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-accent-text">
             <ShieldCheck className="h-4 w-4" />
             <span>Édition Professionnelle</span>
           </div>
@@ -595,7 +595,7 @@ function DiagnosticCrashPc() {
             <li>
               <Link
                 to="/blog/ecran-bleu-windows-11"
-                className="text-primary hover:underline underline-offset-4 text-sm"
+                className="text-accent-text hover:underline underline-offset-4 text-sm"
               >
                 {lang === "fr"
                   ? "Écran bleu sous Windows 11 : comment identifier la cause et le réparer"
@@ -605,7 +605,7 @@ function DiagnosticCrashPc() {
             <li>
               <Link
                 to="/blog/disque-dur-va-lacher-signes"
-                className="text-primary hover:underline underline-offset-4 text-sm"
+                className="text-accent-text hover:underline underline-offset-4 text-sm"
               >
                 {lang === "fr"
                   ? "Disque dur ou SSD qui va lâcher : les 7 signes avant-coureurs"
@@ -615,7 +615,7 @@ function DiagnosticCrashPc() {
             <li>
               <Link
                 to="/blog/meilleurs-logiciels-gratuits-diagnostic-pc"
-                className="text-primary hover:underline underline-offset-4 text-sm"
+                className="text-accent-text hover:underline underline-offset-4 text-sm"
               >
                 {lang === "fr"
                   ? "Les meilleurs logiciels gratuits de diagnostic PC (comparatif)"

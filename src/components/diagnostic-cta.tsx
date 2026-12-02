@@ -52,7 +52,9 @@ export function DiagnosticCta({ lang, variante, slug, avecCapture = true }: Prop
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{texte}</p>
       {fin && avecCapture && (
         <img
-          src={`/verdict-${lang}.webp`}
+          src={`/verdict-${lang}-960.webp`}
+                srcSet={`/verdict-${lang}-640.webp 640w, /verdict-${lang}-960.webp 960w, /verdict-${lang}.webp ${lang === "fr" ? 1236 : 1140}w`}
+                sizes="(max-width: 768px) 100vw, 768px"
           alt={t.alt}
           width={lang === "fr" ? 1236 : 1140}
           height={1050}

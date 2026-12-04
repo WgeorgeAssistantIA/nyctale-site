@@ -319,7 +319,7 @@ export const seoEnArticles: Article[] = [
         r: "A 500 GB SSD generally costs between €40 and €70. At a repair shop, add fitting and possibly cloning or a Windows reinstall.",
       },
     ],
-    liens: ["pc-noises-what-each-sound-means", "windows-11-blue-screen-fix", "disk-100-percent-windows", "slow-pc-startup", "pc-restarts-by-itself", "pc-freezes-hardware-or-software", "windows-updates-stuck-or-failing", "windows-11-crashes-at-startup", "buying-a-used-pc-inspection-checklist"],
+    liens: ["pc-noises-what-each-sound-means", "windows-11-blue-screen-fix", "disk-100-percent-windows", "slow-pc-startup", "pc-restarts-by-itself", "pc-freezes-hardware-or-software", "windows-updates-stuck-or-failing", "windows-11-crashes-at-startup", "buying-a-used-pc-inspection-checklist", "ssd-lifespan-how-to-read-wear-and-health"],
   },
   {
     slug: "best-free-pc-diagnostic-tools",
@@ -1285,7 +1285,8 @@ export const seoEnArticles: Article[] = [
       "pc-restarts-by-itself",
       "ram-full-how-to-read-memory-usage",
       "failing-hard-drive-signs",
-      "fan-that-never-stops-spinning"
+      "fan-that-never-stops-spinning",
+      "ssd-lifespan-how-to-read-wear-and-health"
     ]
   },
   {
@@ -1829,7 +1830,7 @@ export const seoEnArticles: Article[] = [
       { q: "Should I reinstall Windows?", r: "As a last resort, after backing up what can be saved." },
       { q: "Can the problem come from the disk?", r: "Yes, a failing disk causes startup freezes." },
     ],
-    liens: ["windows-11-blue-screen-fix", "pc-restarts-by-itself", "failing-hard-drive-signs"]
+    liens: ["windows-11-blue-screen-fix", "pc-restarts-by-itself", "failing-hard-drive-signs", "ssd-lifespan-how-to-read-wear-and-health"]
   },
   {
     slug: "buying-a-used-pc-inspection-checklist",
@@ -1899,6 +1900,72 @@ export const seoEnArticles: Article[] = [
       { q: "Is a reset PC a good sign?", r: "It is necessary to erase the seller's data, but it also empties the crash history: a lack of incidents then proves very little. Ask for the date of the reinstall." },
       { q: "What are my rights if the PC fails after I buy it?", r: "With a professional seller, the legal guarantee of conformity applies, second-hand included (2-year period according to Service-Public, in French). With a private seller it does not apply: keep a written description of the PC's condition." },
     ],
-    liens: ["before-buying-a-new-pc", "failing-hard-drive-signs", "laptop-battery-draining-fast", "pc-restarts-by-itself", "pc-noises-what-each-sound-means"]
+    liens: ["before-buying-a-new-pc", "failing-hard-drive-signs", "laptop-battery-draining-fast", "pc-restarts-by-itself", "pc-noises-what-each-sound-means", "ssd-lifespan-how-to-read-wear-and-health"]
+  },
+  {
+    slug: "ssd-lifespan-how-to-read-wear-and-health",
+    lang: "en",
+    traduction: "duree-de-vie-d-un-ssd-lire-l-usure-et-la-sante",
+    title: "SSD Lifespan: How to Read Wear and Health",
+    seoTitle: "SSD Lifespan: How to Read Wear and Health",
+    excerpt: "An SSD wears by writes, not by time. Where to read its wear in Windows 11, what Windows does not monitor, what Nyctale reads (and what it does not), and the signs that should trigger a backup.",
+    date: "2026-12-04",
+    readMin: 8,
+    blocks: [
+      { type: "p", text: "An SSD does not wear with time but with the data written to it: each memory cell endures a limited number of writes. To read its state, Windows 11 shows drive health, but only for NVMe SSDs; for others you need the manufacturer's tool or a PowerShell command. Either way, an SSD can stop without warning: wear can be monitored, but nothing replaces a backup." },
+      { type: "p", text: "People say both that an SSD lasts forever and that it will die tomorrow. Neither is true. This article shows where to find the indicators, how to read them without over-reading them, and what [Nyctale's free analysis](/) reads for you. For a mechanical hard drive, which warns in other ways (noises, slowdowns), see [signs of a failing hard drive](/blog/failing-hard-drive-signs)." },
+      { type: "h2", text: "How does an SSD really wear?" },
+      { type: "p", text: "An SSD keeps your data in flash memory cells. Erasing and rewriting a cell damages it a little, and eventually it can no longer hold the information. The drive's controller therefore spreads writes across all cells and keeps spare blocks in reserve to replace those that give up. Reading data does not wear it; writes are what count." },
+      { type: "p", text: "In practice, an office PC that writes little wears its SSD very slowly, while a workload that writes constantly (video editing, very large temporary files, a machine used as a server) consumes it faster. We deliberately give no lifespan in years and no guaranteed write volume: these values vary from one model to another and belong in the manufacturer's datasheet, not in an article." },
+      { type: "h2", text: "Where can you read your SSD's wear in Windows 11?" },
+      { type: "p", text: "Windows 11 has a built-in indicator: Settings, System, Storage, Advanced storage settings, Disks & volumes, then the Properties of the disk concerned. According to Microsoft's support page, it shows the estimated remaining life (an estimate based on the manufacturer's prediction), the available spare (the share of spare blocks still free) and the drive temperature." },
+      { type: "p", text: "There is an important limit: again according to Microsoft, Windows only monitors NVMe SSDs, not SATA SSDs or hard drives. If your SSD is SATA, this section may be missing; that does not mean the drive is healthy, only that Windows does not track it there. Microsoft also notes that the indicator can reach 0% without the drive failing right away: it is an estimate, not a date." },
+      { type: "h2", text: "What do Windows' critical warnings mean?" },
+      { type: "p", text: "For an NVMe SSD, Windows can show a warning in three cases, according to the same Microsoft page:" },
+      { type: "ul", items: [
+        "Spare capacity is low: the replacement blocks have dropped below the manufacturer's safety threshold.",
+        "Reliability is degraded: the drive has hit significant errors in its memory or its internal controller.",
+        "The drive is read-only: your data can still be read, but nothing can be written any more.",
+      ] },
+      { type: "p", text: "Microsoft recommends taking these warnings seriously and backing up your data. It also lists symptoms that can come with them: slowdowns or freezes, longer startup, Windows updates that fail. If you recognise these, see [a PC that freezes: hardware or software](/blog/pc-freezes-hardware-or-software) and [Windows 11 crashes at startup](/blog/windows-11-crashes-at-startup)." },
+      { type: "h2", text: "What does Nyctale read on your SSD, and what does it not?" },
+      { type: "p", text: "Nyctale does not replace the manufacturer's tool. Here is what, according to its code, it checks:" },
+      { type: "ul", items: [
+        "The health state Windows gives each disk. Only “warning” and “unhealthy” trigger the alert, the most urgent in the analysis. The “unknown” state, common with some USB enclosures or controllers, is ignored: it means “no information”, not “sick”.",
+        "In the Windows log, over 30 days, the unreadable areas met on an internal disk and the operations Windows had to retry or abandon. USB sticks and external drives are left out of this count.",
+        "With administrator rights, the drive's own counters: uncorrected read or write errors and the wear percentage. The wear alert triggers from 80%; that threshold is the tool's own choice, not a manufacturer standard.",
+      ] },
+      { type: "p", text: "Now the limits. The Microsoft Store version has no administrator rights: it does not read the wear counters, only the health state and the log. An SSD that does not publish its wear (this depends on the model) cannot be judged on it either. And reading wear is among the tool's most recent additions: if your version is older, check what your report shows. Nyctale does not alert on drive temperature and does not replace a full surface test." },
+      { type: "h2", text: "How can you read wear yourself with PowerShell?" },
+      { type: "p", text: "In a PowerShell window opened as administrator, the command `Get-PhysicalDisk | Get-StorageReliabilityCounter | Select-Object Wear, Temperature, ReadErrorsUncorrected` shows the counters. According to Microsoft's documentation, `Wear` is a wear percentage, and 100 means the estimated wear limit has been reached. The value can be empty: some drives do not publish it." },
+      { type: "p", text: "Test run on 4 December 2026 on a Windows 11 PC with an NVMe SSD: `Get-PhysicalDisk` reported “Healthy”, but the counters command, run without administrator rights, refused to answer (CIM access unavailable). That is why Nyctale only reads these counters as administrator. For a friendlier display, the SSD maker usually offers its own utility, and third-party software shows the same indicators." },
+      { type: "h2", text: "Which warning signs should you watch for day to day?" },
+      { type: "ul", items: [
+        "Sudden slowdowns or files that take a long time to open.",
+        "Read or write errors, corrupted files that no longer open.",
+        "Repeated freezes or crashes, especially at startup.",
+        "A drive that turns read-only: copy everything immediately, before looking for the cause.",
+        "A “warning” or “unhealthy” state in Windows.",
+      ] },
+      { type: "p", text: "An SSD makes no noise: unlike a hard drive, no clicking warns you. A worn or faulty SSD can also fail all at once, with no earlier symptom, and recovering data from it is often harder. If you are buying a used PC, this is the first check to make: see [the used-PC inspection checklist](/blog/buying-a-used-pc-inspection-checklist)." },
+      { type: "h2", text: "How do you spare an SSD, and what to do before it fails?" },
+      { type: "ul", items: [
+        "Keep free space: an almost full SSD has less room to spread writes and slows down.",
+        "Avoid needless writes on the system disk: massive temporary downloads, large working files that can live on another drive.",
+        "Do not defragment by hand: Windows applies an optimisation suited to SSDs.",
+        "Install the firmware updates the manufacturer offers, following its instructions and after a backup.",
+      ] },
+      { type: "p", text: "Above all, apply the rule of at least two copies, one outside the PC. Wear can be read, but a sudden failure cannot be predicted: backup is the only real insurance." },
+      { type: "h2", text: "Conclusion: read the wear, but back up first" },
+      { type: "p", text: "Check drive health in Windows 11 if your SSD is NVMe, read the counters with PowerShell or the manufacturer's tool otherwise, and treat any warning as a signal to back up. [Nyctale's free analysis](/) checks disk health and the errors Windows logged in a few seconds, plus SSD wear when it can be read; it complements the manufacturer's tool without replacing it. Source cited: [Microsoft support page on storage warnings](https://support.microsoft.com/en-us/help/4564625/what-to-do-about-a-critical-warning-for-a-storage-device)." },
+    ],
+    faq: [
+      { q: "Does an SSD last forever?", r: "No. Its cells endure a limited number of writes, but for ordinary use the limit is rarely reached before the PC is replaced. Lifespan depends on the model and on what you write to it." },
+      { q: "Where can I see my SSD's wear in Windows 11?", r: "In Settings, System, Storage, Advanced storage settings, Disks & volumes, then the disk's Properties. Windows only monitors NVMe SSDs, though, not SATA drives or hard drives." },
+      { q: "What happens when wear reaches 100%?", r: "It means the estimated wear limit is reached, not that the drive fails at once: it is an estimate. Back up and plan its replacement." },
+      { q: "Should I defragment an SSD?", r: "Not by hand. Windows applies an optimisation suited to SSDs, and a classic defragmentation has no point on this kind of drive." },
+      { q: "Does Nyctale read SSD wear?", r: "Yes, when the drive publishes it and the analysis has administrator rights: the alert triggers at 80% wear. The Microsoft Store version lacks those rights; it reads the health state and the Windows log." },
+    ],
+    liens: ["failing-hard-drive-signs", "buying-a-used-pc-inspection-checklist", "pc-freezes-hardware-or-software", "windows-11-crashes-at-startup"]
   },
 ];

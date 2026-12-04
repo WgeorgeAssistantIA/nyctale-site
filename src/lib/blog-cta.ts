@@ -98,6 +98,11 @@ export const CTA_ARTICLES: Record<string, CtaArticle> = {
       "Nyctale lit en 19 secondes la santé du disque, l'usure de la batterie et les arrêts brutaux des 30 derniers jours. Il ne voit ni l'écran, ni le clavier, ni la licence : le reste de la checklist reste à faire.",
   },
 
+  "duree-de-vie-d-un-ssd-lire-l-usure-et-la-sante": {
+    titre: "Votre SSD est-il en bonne santé ?",
+    texte:
+      "Nyctale lit en 19 secondes l'état de santé de vos disques et les erreurs que Windows a journalisées, et l'usure du SSD quand elle peut être lue (droits administrateur). Il ne remplace ni l'outil du fabricant ni la sauvegarde.",
+  },
   // --- EN ---
   "fan-that-never-stops-spinning": {
     titre: "Dust or a program running in the background?",
@@ -183,5 +188,10 @@ export const CTA_ARTICLES: Record<string, CtaArticle> = {
     titre: "What if you tested it before buying?",
     texte:
       "Nyctale reads disk health, battery wear and the last 30 days of abrupt shutdowns in 19 seconds. It cannot see the screen, the keyboard or the licence: the rest of the checklist is still up to you.",
+  },
+  "ssd-lifespan-how-to-read-wear-and-health": {
+    titre: "Is your SSD healthy?",
+    texte:
+      "Nyctale reads disk health and the errors Windows logged in 19 seconds, plus SSD wear when it can be read (administrator rights). It does not replace the manufacturer's tool or a backup.",
   },
 };

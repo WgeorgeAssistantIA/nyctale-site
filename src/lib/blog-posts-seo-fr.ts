@@ -328,7 +328,7 @@ export const seoFrArticles: Article[] = [
         r: "Un SSD de 500 Go se trouve généralement entre 40 et 70 €. Chez un réparateur, comptez en plus la pose et éventuellement le clonage ou la réinstallation de Windows.",
       },
     ],
-    liens: ["bruits-du-pc-ce-que-signifie-chaque-bruit", "ecran-bleu-windows-11", "disque-a-100-pourcent-windows", "pc-lent-au-demarrage", "pc-qui-redemarre-tout-seul", "pc-qui-freeze-materiel-ou-logiciel", "mises-a-jour-windows-qui-bloquent-ou-echouent", "windows-11-plante-au-demarrage", "acheter-un-pc-d-occasion-checklist-de-controle"],
+    liens: ["bruits-du-pc-ce-que-signifie-chaque-bruit", "ecran-bleu-windows-11", "disque-a-100-pourcent-windows", "pc-lent-au-demarrage", "pc-qui-redemarre-tout-seul", "pc-qui-freeze-materiel-ou-logiciel", "mises-a-jour-windows-qui-bloquent-ou-echouent", "windows-11-plante-au-demarrage", "acheter-un-pc-d-occasion-checklist-de-controle", "duree-de-vie-d-un-ssd-lire-l-usure-et-la-sante"],
   },
   {
     slug: "meilleurs-logiciels-gratuits-diagnostic-pc",
@@ -1293,7 +1293,8 @@ export const seoFrArticles: Article[] = [
       "pc-qui-redemarre-tout-seul",
       "memoire-ram-saturee-comment-la-lire",
       "disque-dur-va-lacher-signes",
-      "ventilateur-qui-ne-sarrete-plus"
+      "ventilateur-qui-ne-sarrete-plus",
+      "duree-de-vie-d-un-ssd-lire-l-usure-et-la-sante"
     ]
   },
   {
@@ -1864,7 +1865,7 @@ export const seoFrArticles: Article[] = [
       { q: "Dois-je réinstaller Windows ?", r: "En dernier recours, après avoir sauvegardé ce qui peut l'être." },
       { q: "Le problème peut-il venir du disque ?", r: "Oui, un disque défaillant provoque des blocages au démarrage." },
     ],
-    liens: ["ecran-bleu-windows-11", "pc-qui-redemarre-tout-seul", "disque-dur-va-lacher-signes"]
+    liens: ["ecran-bleu-windows-11", "pc-qui-redemarre-tout-seul", "disque-dur-va-lacher-signes", "duree-de-vie-d-un-ssd-lire-l-usure-et-la-sante"]
   },
   {
     slug: "acheter-un-pc-d-occasion-checklist-de-controle",
@@ -1934,6 +1935,72 @@ export const seoFrArticles: Article[] = [
       { q: "Un PC réinitialisé est-il un bon signe ?", r: "C'est nécessaire pour effacer les données du vendeur, mais cela vide aussi l'historique des plantages : l'absence d'incident ne prouve alors presque rien. Demandez la date de la réinstallation." },
       { q: "Quels sont mes droits si le PC tombe en panne après l'achat ?", r: "Chez un vendeur professionnel, la garantie légale de conformité s'applique, y compris à l'occasion (délai de 2 ans selon Service-Public). Chez un particulier, elle ne s'applique pas : gardez un écrit qui décrit l'état du PC." },
     ],
-    liens: ["avant-dacheter-un-pc-neuf", "disque-dur-va-lacher-signes", "batterie-de-portable-qui-se-vide-vite", "pc-qui-redemarre-tout-seul", "bruits-du-pc-ce-que-signifie-chaque-bruit"]
+    liens: ["avant-dacheter-un-pc-neuf", "disque-dur-va-lacher-signes", "batterie-de-portable-qui-se-vide-vite", "pc-qui-redemarre-tout-seul", "bruits-du-pc-ce-que-signifie-chaque-bruit", "duree-de-vie-d-un-ssd-lire-l-usure-et-la-sante"]
+  },
+  {
+    slug: "duree-de-vie-d-un-ssd-lire-l-usure-et-la-sante",
+    lang: "fr",
+    traduction: "ssd-lifespan-how-to-read-wear-and-health",
+    title: "Durée de vie d'un SSD : comment lire l'usure et la santé",
+    seoTitle: "Durée de vie d'un SSD : lire l'usure et la santé",
+    excerpt: "Un SSD s'use à l'écriture, pas au temps. Où lire son usure dans Windows 11, ce que Windows ne surveille pas, ce que Nyctale lit (et ce qu'il ne lit pas), et les signes qui doivent déclencher une sauvegarde.",
+    date: "2026-12-04",
+    readMin: 8,
+    blocks: [
+      { type: "p", text: "Un SSD ne s'use pas avec le temps mais avec les données qu'on y écrit : chaque cellule mémoire supporte un nombre limité d'écritures. Pour lire son état, Windows 11 affiche l'intégrité du lecteur, mais seulement pour les SSD NVMe ; pour les autres, il faut l'outil du fabricant ou une commande PowerShell. Dans tous les cas, un SSD peut s'arrêter sans prévenir : l'usure se surveille, la sauvegarde ne se remplace pas." },
+      { type: "p", text: "On entend à la fois qu'un SSD est éternel et qu'il va mourir demain. Ni l'un ni l'autre. Cet article dit où trouver les indicateurs, comment les interpréter sans les surinterpréter, et ce que [l'analyse gratuite de Nyctale](/) en lit à votre place. Pour un disque dur mécanique, qui prévient autrement (bruits, lenteurs), voyez plutôt [les signes d'un disque dur qui va lâcher](/blog/disque-dur-va-lacher-signes)." },
+      { type: "h2", text: "Comment un SSD s'use-t-il vraiment ?" },
+      { type: "p", text: "Un SSD stocke vos données dans des cellules de mémoire flash. Effacer puis réécrire une cellule l'abîme un peu, et elle finit par ne plus retenir l'information. Le contrôleur du disque répartit donc les écritures sur toutes les cellules, et garde en réserve des blocs de remplacement pour remplacer celles qui lâchent. Lire des données ne l'use pas ; ce sont les écritures qui comptent." },
+      { type: "p", text: "Conséquence pratique : un PC de bureautique, qui écrit peu, use très lentement son SSD, alors qu'un usage qui écrit en continu (montage vidéo, très gros fichiers temporaires, machine qui sert de serveur) le consomme plus vite. Nous ne donnons volontairement pas de durée en années ni de volume d'écriture garanti : ces valeurs varient d'un modèle à l'autre et se lisent dans la fiche du fabricant, pas dans un article." },
+      { type: "h2", text: "Où lire l'usure de son SSD dans Windows 11 ?" },
+      { type: "p", text: "Windows 11 a un indicateur intégré : Paramètres, Système, Stockage, Paramètres de stockage avancés, Disques et volumes, puis Propriétés du disque concerné. D'après la page de support de Microsoft, on y trouve la durée de vie restante estimée (une estimation fondée sur la prévision du fabricant), la réserve disponible (le pourcentage de blocs de remplacement encore libres) et la température du disque." },
+      { type: "p", text: "La limite est importante : toujours d'après Microsoft, Windows ne surveille que les SSD NVMe, pas les SSD SATA ni les disques durs. Si votre SSD est de type SATA, cette section peut être absente ; cela ne veut pas dire que le disque est sain, seulement que Windows ne le suit pas à cet endroit. Microsoft précise aussi que l'indicateur peut descendre à 0 % sans que le disque tombe aussitôt en panne : c'est une estimation, pas une date." },
+      { type: "h2", text: "Que signifient les alertes critiques de Windows ?" },
+      { type: "p", text: "Pour un SSD NVMe, Windows peut afficher une alerte dans trois cas, selon la même page Microsoft :" },
+      { type: "ul", items: [
+        "Capacité de réserve faible : les blocs de remplacement sont passés sous le seuil de sécurité du fabricant.",
+        "Fiabilité dégradée : le disque a rencontré des erreurs importantes liées à la mémoire ou à son contrôleur interne.",
+        "Disque en lecture seule : vos données restent lisibles, mais on ne peut plus rien y écrire.",
+      ] },
+      { type: "p", text: "Microsoft recommande de prendre ces alertes au sérieux et de sauvegarder ses données. Elle cite aussi des symptômes qui peuvent les accompagner : lenteurs ou blocages, démarrage plus long, mises à jour de Windows qui échouent. Si vous reconnaissez ces symptômes, voyez [un PC qui freeze, matériel ou logiciel](/blog/pc-qui-freeze-materiel-ou-logiciel) et [Windows 11 qui plante au démarrage](/blog/windows-11-plante-au-demarrage)." },
+      { type: "h2", text: "Que lit Nyctale sur votre SSD, et que ne lit-il pas ?" },
+      { type: "p", text: "Nyctale ne remplace pas l'outil du fabricant. Voici, d'après son code, ce qu'il contrôle :" },
+      { type: "ul", items: [
+        "L'état de santé que Windows attribue à chaque disque. Seuls « avertissement » et « défaillant » déclenchent l'alerte, la plus urgente de l'analyse. L'état « inconnu », fréquent avec certains boîtiers USB ou contrôleurs, est ignoré : il signifie « pas d'information », pas « malade ».",
+        "Dans le journal de Windows, sur 30 jours, les zones illisibles rencontrées sur un disque interne et les opérations que Windows a dû relancer ou abandonner. Les clés USB et disques externes sont écartés de ce décompte.",
+        "Avec les droits d'administrateur, les compteurs du disque lui-même : les erreurs de lecture ou d'écriture non corrigées et le pourcentage d'usure. L'alerte d'usure se déclenche à partir de 80 % ; ce seuil est un choix de l'outil, pas une norme du fabricant.",
+      ] },
+      { type: "p", text: "Les limites, maintenant. La version du Microsoft Store n'a pas les droits d'administrateur : elle ne lit donc pas les compteurs d'usure, seulement l'état de santé et le journal. Un SSD qui ne publie pas son usure (cela dépend des modèles) ne peut pas non plus être jugé là-dessus. Et la lecture de l'usure fait partie des évolutions les plus récentes de l'outil : si votre version est plus ancienne, vérifiez ce que votre rapport affiche. Nyctale n'alerte pas sur la température du disque et ne remplace pas un test complet de la surface." },
+      { type: "h2", text: "Comment lire l'usure soi-même avec PowerShell ?" },
+      { type: "p", text: "Dans une fenêtre PowerShell ouverte en administrateur, la commande `Get-PhysicalDisk | Get-StorageReliabilityCounter | Select-Object Wear, Temperature, ReadErrorsUncorrected` affiche les compteurs. D'après la documentation de Microsoft, `Wear` est un pourcentage d'usure, et 100 signifie que la limite d'usure estimée est atteinte. La valeur peut être vide : certains disques ne la publient pas." },
+      { type: "p", text: "Test fait le 4 décembre 2026 sur un PC Windows 11 équipé d'un SSD NVMe : `Get-PhysicalDisk` indiquait l'état « Healthy », mais la commande des compteurs, lancée sans droits d'administrateur, a refusé de répondre (accès CIM indisponible). C'est la raison pour laquelle Nyctale ne lit ces compteurs qu'en administrateur. Pour un affichage plus lisible, le fabricant du SSD propose en général son propre utilitaire, et des logiciels tiers affichent les mêmes indicateurs." },
+      { type: "h2", text: "Quels signes d'alerte surveiller au quotidien ?" },
+      { type: "ul", items: [
+        "Des lenteurs soudaines ou des fichiers qui mettent longtemps à s'ouvrir.",
+        "Des erreurs de lecture ou d'écriture, des fichiers corrompus qui ne s'ouvrent plus.",
+        "Des blocages ou des plantages répétés, surtout au démarrage.",
+        "Un disque qui passe en lecture seule : copiez tout immédiatement, avant de chercher la cause.",
+        "Un état « avertissement » ou « défaillant » dans Windows.",
+      ] },
+      { type: "p", text: "Un SSD ne fait aucun bruit : contrairement à un disque dur, aucun cliquetis ne prévient. Un SSD en fin de vie ou défaillant peut aussi tomber d'un coup, sans symptôme préalable, et la récupération de données y est souvent plus difficile. Si vous achetez un PC d'occasion, ce contrôle est le premier à faire : voyez [la checklist d'achat d'un PC d'occasion](/blog/acheter-un-pc-d-occasion-checklist-de-controle)." },
+      { type: "h2", text: "Comment ménager un SSD, et que faire avant qu'il lâche ?" },
+      { type: "ul", items: [
+        "Gardez de l'espace libre : un SSD presque plein a moins de marge pour répartir les écritures et ralentit.",
+        "Évitez les écritures inutiles sur le disque système : téléchargements massifs temporaires, fichiers de travail volumineux qui peuvent aller sur un autre disque.",
+        "Ne défragmentez pas à la main : Windows applique à un SSD une optimisation adaptée à ce type de disque.",
+        "Installez les mises à jour de micrologiciel proposées par le fabricant, en lisant ses instructions et après une sauvegarde.",
+      ] },
+      { type: "p", text: "Surtout, appliquez la règle des deux copies au moins, dont une hors du PC. L'usure se lit, mais une panne brutale ne se prévoit pas : la sauvegarde est la seule vraie assurance." },
+      { type: "h2", text: "Conclusion : lire l'usure, mais sauvegarder d'abord" },
+      { type: "p", text: "Regardez l'intégrité du lecteur dans Windows 11 si votre SSD est NVMe, lisez les compteurs avec PowerShell ou l'outil du fabricant sinon, et traitez toute alerte comme un signal pour sauvegarder. [L'analyse gratuite de Nyctale](/) vérifie en quelques secondes l'état de santé des disques et les erreurs journalisées par Windows, et l'usure du SSD quand elle peut être lue ; elle complète l'outil du fabricant sans le remplacer. Source citée : [page de support Microsoft sur les alertes de stockage](https://support.microsoft.com/en-us/help/4564625/what-to-do-about-a-critical-warning-for-a-storage-device)." },
+    ],
+    faq: [
+      { q: "Un SSD dure-t-il éternellement ?", r: "Non. Ses cellules supportent un nombre limité d'écritures, mais pour un usage courant la limite est rarement atteinte avant le remplacement du PC. La durée dépend du modèle et de ce que vous écrivez dessus." },
+      { q: "Où voir l'usure de mon SSD dans Windows 11 ?", r: "Dans Paramètres, Système, Stockage, Paramètres de stockage avancés, Disques et volumes, puis Propriétés du disque. Windows ne surveille toutefois que les SSD NVMe, pas les SATA ni les disques durs." },
+      { q: "Que se passe-t-il quand l'usure atteint 100 % ?", r: "Cela signifie que la limite d'usure estimée est atteinte, pas que le disque tombe aussitôt en panne : c'est une estimation. Sauvegardez et prévoyez son remplacement." },
+      { q: "Faut-il défragmenter un SSD ?", r: "Non, pas à la main. Windows applique à un SSD une optimisation adaptée, et une défragmentation classique n'a pas d'intérêt sur ce type de disque." },
+      { q: "Nyctale lit-il l'usure du SSD ?", r: "Oui, quand le disque la publie et que l'analyse a les droits d'administrateur : l'alerte se déclenche à 80 % d'usure. La version du Microsoft Store n'a pas ces droits ; elle lit l'état de santé et le journal de Windows." },
+    ],
+    liens: ["disque-dur-va-lacher-signes", "acheter-un-pc-d-occasion-checklist-de-controle", "pc-qui-freeze-materiel-ou-logiciel", "windows-11-plante-au-demarrage"]
   },
 ];

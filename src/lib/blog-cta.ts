@@ -103,6 +103,11 @@ export const CTA_ARTICLES: Record<string, CtaArticle> = {
     texte:
       "Nyctale lit en 19 secondes l'état de santé de vos disques et les erreurs que Windows a journalisées, et l'usure du SSD quand elle peut être lue (droits administrateur). Il ne remplace ni l'outil du fabricant ni la sauvegarde.",
   },
+  "observateur-d-evenements-windows-lire-le-journal": {
+    titre: "Pas envie de fouiller le journal ?",
+    texte:
+      "Nyctale lit en 19 secondes les arrêts anormaux, les erreurs de disque et les erreurs matérielles que Windows a journalisés sur 30 jours, et les résume en clair. Il ne lit que ces événements ciblés : il ne remplace pas l'observateur pour une panne inhabituelle.",
+  },
   // --- EN ---
   "fan-that-never-stops-spinning": {
     titre: "Dust or a program running in the background?",
@@ -193,5 +198,10 @@ export const CTA_ARTICLES: Record<string, CtaArticle> = {
     titre: "Is your SSD healthy?",
     texte:
       "Nyctale reads disk health and the errors Windows logged in 19 seconds, plus SSD wear when it can be read (administrator rights). It does not replace the manufacturer's tool or a backup.",
+  },
+  "windows-event-viewer-how-to-read-the-log": {
+    titre: "Would you rather not dig through the log?",
+    texte:
+      "Nyctale reads the abnormal shutdowns, disk errors and hardware errors Windows logged over 30 days in 19 seconds, and summarises them in plain words. It reads only these targeted events: it does not replace Event Viewer for an unusual failure.",
   },
 };

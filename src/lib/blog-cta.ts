@@ -108,6 +108,11 @@ export const CTA_ARTICLES: Record<string, CtaArticle> = {
     texte:
       "Nyctale lit en 19 secondes les arrêts anormaux, les erreurs de disque et les erreurs matérielles que Windows a journalisés sur 30 jours, et les résume en clair. Il ne lit que ces événements ciblés : il ne remplace pas l'observateur pour une panne inhabituelle.",
   },
+  "nettoyer-son-pc-sans-optimiseurs-douteux": {
+    titre: "Un PC lent : nettoyer, ou chercher la vraie cause ?",
+    texte:
+      "Nyctale lit en 19 secondes la place libre sur le disque, les programmes au démarrage et l'état du disque, et vous dit si un nettoyage peut vraiment aider. Sans fausse alerte, sans promesse de « booster » votre PC."
+  },
   // --- EN ---
   "fan-that-never-stops-spinning": {
     titre: "Dust or a program running in the background?",
@@ -203,5 +208,10 @@ export const CTA_ARTICLES: Record<string, CtaArticle> = {
     titre: "Would you rather not dig through the log?",
     texte:
       "Nyctale reads the abnormal shutdowns, disk errors and hardware errors Windows logged over 30 days in 19 seconds, and summarises them in plain words. It reads only these targeted events: it does not replace Event Viewer for an unusual failure.",
+  },
+  "clean-your-pc-without-dodgy-optimisers": {
+    titre: "Slow PC: clean it, or find the real cause?",
+    texte:
+      "Nyctale reads free disk space, start-up programs and disk health in 19 seconds and tells you whether cleaning can really help. No false alarms, no promise to “boost” your PC."
   },
 };

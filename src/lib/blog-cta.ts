@@ -113,6 +113,11 @@ export const CTA_ARTICLES: Record<string, CtaArticle> = {
     texte:
       "Nyctale lit en 19 secondes la place libre sur le disque, les programmes au démarrage et l'état du disque, et vous dit si un nettoyage peut vraiment aider. Sans fausse alerte, sans promesse de « booster » votre PC."
   },
+  "mode-sans-echec-windows-quand-l-utiliser-et-comment-y-entrer": {
+    titre: "Une fois le PC revenu, que s'est-il passé ?",
+    texte:
+      "Nyctale lit en 19 secondes le journal de Windows (arrêts brutaux, erreurs de disque), l'état du disque et les programmes au démarrage, et vous dit en clair ce qui peut expliquer le problème. Il ne lance pas le mode sans échec et ne choisit pas de pilote fautif.",
+  },
   // --- EN ---
   "fan-that-never-stops-spinning": {
     titre: "Dust or a program running in the background?",
@@ -213,5 +218,10 @@ export const CTA_ARTICLES: Record<string, CtaArticle> = {
     titre: "Slow PC: clean it, or find the real cause?",
     texte:
       "Nyctale reads free disk space, start-up programs and disk health in 19 seconds and tells you whether cleaning can really help. No false alarms, no promise to “boost” your PC."
+  },
+  "windows-safe-mode-when-to-use-it-and-how-to-enter": {
+    titre: "Once the PC is back, what happened?",
+    texte:
+      "Nyctale reads, in 19 seconds, the Windows log (abrupt shutdowns, disk errors), the disk state and the startup programs, and tells you in plain words what may explain the problem. It does not launch Safe Mode and does not pick a faulty driver.",
   },
 };

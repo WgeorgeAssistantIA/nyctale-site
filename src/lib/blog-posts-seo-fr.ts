@@ -1064,7 +1064,7 @@ export const seoFrArticles: Article[] = [
         items: [
           "Mise à jour : laissez-la se terminer, puis réglez vos heures d'activité dans Paramètres > Windows Update > Options avancées, pour que les redémarrages tombent quand vous ne travaillez pas.",
           "Surchauffe : dépoussiérez les grilles d'aération avec une bombe à air sec, appareil éteint, débranché, et de préférence dehors. Ne posez pas un portable sur un lit ou un canapé. Si la chauffe persiste, un nettoyage complet avec changement de pâte thermique chez un réparateur coûte en général 50 à 80 euros. Aucun logiciel ne corrige de la poussière.",
-          "Pilote : si le problème a commencé après une mise à jour de pilote, ouvrez le Gestionnaire de périphériques, faites un clic droit sur le matériel concerné > Propriétés > Pilote > « Restaurer le pilote ».",
+          "Pilote : si le problème a commencé après une mise à jour de pilote, ouvrez le Gestionnaire de périphériques, faites un clic droit sur le matériel concerné > Propriétés > Pilote > « Version précédente du pilote ».",
           "Alimentation ou batterie : branchez le PC directement au mur, sans multiprise, et retirez le matériel ajouté récemment. Sur un portable, comparez le comportement sur batterie et sur secteur.",
           "Disque ou mémoire : sauvegardez vos fichiers avant toute autre manipulation, puis faites remplacer la pièce en cause.",
         ],
@@ -1249,7 +1249,7 @@ export const seoFrArticles: Article[] = [
         type: "ul",
         items: [
           "Programme en cause : mettez-le à jour ou réinstallez-le, désactivez ses extensions, et limitez les programmes lancés au démarrage.",
-          "Pilote en cause : si le problème a commencé après une mise à jour, Gestionnaire de périphériques, clic droit sur le matériel > Propriétés > Pilote > « Restaurer le pilote ». Sinon, installez la version du fabricant.",
+          "Pilote en cause : si le problème a commencé après une mise à jour, Gestionnaire de périphériques, clic droit sur le matériel > Propriétés > Pilote > « Version précédente du pilote ». Sinon, installez la version du fabricant.",
           "Mémoire vive saturée : fermez les onglets et programmes inutiles ; si cela revient sans cesse, ajouter de la mémoire règle le problème durablement.",
           "Chaleur : dépoussiérez les grilles d'aération avec une bombe à air sec, appareil éteint et débranché, et ne posez pas un portable sur un lit ou un canapé. Si la chauffe persiste, un nettoyage avec changement de pâte thermique chez un réparateur coûte en général 50 à 80 euros. Aucun logiciel ne corrige de la poussière.",
           "Disque ou mémoire défectueux : sauvegardez immédiatement, puis faites remplacer la pièce. Avant de tout réinstaller, lisez [ce qu'une analyse peut éviter avant de formater](/blog/avant-de-formater-son-pc-ce-qu-une-analyse-peut-eviter) : un formatage ne répare ni un disque fatigué, ni une surchauffe."
@@ -2182,7 +2182,7 @@ export const seoFrArticles: Article[] = [
       { type: "h2", text: "Que faire une fois en mode sans échec ?" },
       { type: "ul", items: [
         "Sauvegardez d'abord vos fichiers importants si le doute est sérieux (disque, symptômes inquiétants), vers un disque externe.",
-        "Désinstallez le dernier pilote ou programme installé avant le problème : Paramètres, Applications, Applications installées, ou le Gestionnaire de périphériques pour un pilote (Propriétés, onglet Pilote, Restaurer le pilote).",
+        "Désinstallez le dernier pilote ou programme installé avant le problème : Paramètres, Applications, Applications installées, ou le Gestionnaire de périphériques pour un pilote (Propriétés, onglet Pilote, Version précédente du pilote).",
         "Désactivez les programmes au démarrage récents : Gestionnaire des tâches (Ctrl + Maj + Échap), onglet Applications au démarrage.",
         "Lancez la vérification des fichiers système : `sfc /scannow` dans une invite de commandes ouverte en administrateur, puis DISM si elle trouve des fichiers qu'elle ne peut pas réparer.",
         "Lisez le journal : l'observateur d'événements fonctionne en mode sans échec, et les erreurs critiques à l'heure du problème donnent la piste.",

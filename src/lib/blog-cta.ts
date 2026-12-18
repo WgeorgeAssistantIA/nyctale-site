@@ -118,6 +118,11 @@ export const CTA_ARTICLES: Record<string, CtaArticle> = {
     texte:
       "Nyctale lit en 19 secondes le journal de Windows (arrêts brutaux, erreurs de disque), l'état du disque et les programmes au démarrage, et vous dit en clair ce qui peut expliquer le problème. Il ne lance pas le mode sans échec et ne choisit pas de pilote fautif.",
   },
+  "pilotes-quand-les-mettre-a-jour-quand-s-abstenir": {
+    titre: "Votre pilote graphique plante-t-il ?",
+    texte:
+      "Nyctale lit en 19 secondes les plantages du pilote graphique, les arrêts brutaux et les erreurs de disque que Windows a journalisés sur 30 jours. Il ne liste pas vos pilotes et n'en installe aucun.",
+  },
   // --- EN ---
   "fan-that-never-stops-spinning": {
     titre: "Dust or a program running in the background?",
@@ -223,5 +228,10 @@ export const CTA_ARTICLES: Record<string, CtaArticle> = {
     titre: "Once the PC is back, what happened?",
     texte:
       "Nyctale reads, in 19 seconds, the Windows log (abrupt shutdowns, disk errors), the disk state and the startup programs, and tells you in plain words what may explain the problem. It does not launch Safe Mode and does not pick a faulty driver.",
+  },
+  "drivers-when-to-update-and-when-to-hold-off": {
+    titre: "Is your graphics driver crashing?",
+    texte:
+      "In 19 seconds Nyctale reads the graphics driver crashes, abrupt shutdowns and disk errors Windows logged over 30 days. It does not list your drivers and installs none.",
   },
 };

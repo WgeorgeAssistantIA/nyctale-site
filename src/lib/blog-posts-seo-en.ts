@@ -157,7 +157,7 @@ export const seoEnArticles: Article[] = [
         r: "Nyctale spots the signs in the Windows log and names the probable cause. When it is software, it guides you through the fix; when it is hardware, it says so, because no software replaces a memory module or a disk.",
       },
     ],
-    liens: ["failing-hard-drive-signs", "slow-computer-no-obvious-reason", "fan-that-never-stops-spinning", "pc-restarts-by-itself", "windows-11-crashes-at-startup", "windows-event-viewer-how-to-read-the-log", "windows-safe-mode-when-to-use-it-and-how-to-enter"],
+    liens: ["failing-hard-drive-signs", "slow-computer-no-obvious-reason", "fan-that-never-stops-spinning", "pc-restarts-by-itself", "windows-11-crashes-at-startup", "windows-event-viewer-how-to-read-the-log", "windows-safe-mode-when-to-use-it-and-how-to-enter", "drivers-when-to-update-and-when-to-hold-off"],
   },
   {
     slug: "failing-hard-drive-signs",
@@ -1830,7 +1830,7 @@ export const seoEnArticles: Article[] = [
       { q: "Should I reinstall Windows?", r: "As a last resort, after backing up what can be saved." },
       { q: "Can the problem come from the disk?", r: "Yes, a failing disk causes startup freezes." },
     ],
-    liens: ["windows-11-blue-screen-fix", "pc-restarts-by-itself", "failing-hard-drive-signs", "ssd-lifespan-how-to-read-wear-and-health", "windows-event-viewer-how-to-read-the-log", "windows-safe-mode-when-to-use-it-and-how-to-enter"]
+    liens: ["windows-11-blue-screen-fix", "pc-restarts-by-itself", "failing-hard-drive-signs", "ssd-lifespan-how-to-read-wear-and-health", "windows-event-viewer-how-to-read-the-log", "windows-safe-mode-when-to-use-it-and-how-to-enter", "drivers-when-to-update-and-when-to-hold-off"]
   },
   {
     slug: "buying-a-used-pc-inspection-checklist",
@@ -2031,7 +2031,7 @@ export const seoEnArticles: Article[] = [
       { q: "Are all errors in the log serious?", r: "No. A healthy PC shows a few, especially at startup. What matters is repeated errors, those that coincide with your symptom, and critical events." },
       { q: "Does Nyctale read the event log?", r: "Yes, it reads in the System log, over 30 days, abnormal shutdowns (41, 6008, 1001), disk errors and hardware errors, then summarises them in plain language. It does not replace Event Viewer for an unusual failure." },
     ],
-    liens: ["windows-11-blue-screen-fix", "pc-restarts-by-itself", "best-free-pc-diagnostic-tools", "windows-11-crashes-at-startup"]
+    liens: ["windows-11-blue-screen-fix", "pc-restarts-by-itself", "best-free-pc-diagnostic-tools", "windows-11-crashes-at-startup", "drivers-when-to-update-and-when-to-hold-off"]
   },
   {
     slug: "clean-your-pc-without-dodgy-optimisers",
@@ -2169,6 +2169,70 @@ export const seoEnArticles: Article[] = [
       { q: "Does Safe Mode delete my files?", r: "No, it deletes nothing: it is only another way to start Windows. Still back up your files if the disk or the startup worries you." },
       { q: "My PC stays in Safe Mode at every startup, what do I do?", r: "Open msconfig (Windows + R), Boot tab, clear Safe boot, confirm and restart." },
     ],
-    liens: ["windows-11-crashes-at-startup", "windows-11-blue-screen-fix", "startup-programs-which-ones-to-disable", "windows-event-viewer-how-to-read-the-log"]
+    liens: ["windows-11-crashes-at-startup", "windows-11-blue-screen-fix", "startup-programs-which-ones-to-disable", "windows-event-viewer-how-to-read-the-log", "drivers-when-to-update-and-when-to-hold-off"]
+  },
+  {
+    slug: "drivers-when-to-update-and-when-to-hold-off",
+    lang: "en",
+    traduction: "pilotes-quand-les-mettre-a-jour-quand-s-abstenir",
+    title: "Drivers: When to Update and When to Hold Off",
+    seoTitle: "Update Windows Drivers: When and How",
+    excerpt: "Should you update all your drivers? Rarely. When it helps, how to do it safely with Windows' own tools, and how to go back to the previous driver if things get worse.",
+    date: "2026-12-18",
+    readMin: 8,
+    blocks: [
+      { type: "p", text: "Update a driver when a specific reason justifies it: a problem the new version fixes, a security fix announced by the manufacturer, or hardware or a game that requires a recent version. When everything works, leave it alone: an update can also introduce a fault, and Windows Update already takes care of most common drivers. Before any change, note the current version and know how to roll back." },
+      { type: "p", text: "Programs promising to “update all your drivers in one click” are tempting, but they answer a need most PCs do not have. This article gives a method: who already updates your drivers, when to act, how to do it cleanly with Windows' own tools, how to undo it, and what Nyctale can (and cannot) tell you about it." },
+      { type: "h2", text: "What is a driver, and who already updates yours?" },
+      { type: "p", text: "A driver is the small piece of software that lets Windows talk to a component or device: graphics card, sound card, Wi-Fi, printer, touchpad. When it misbehaves, symptoms range from a display glitch to a crash or even a blue screen: a driver is among the most common causes, as [the page on the blue screen on Windows 11](/blog/windows-11-blue-screen-fix) explains." },
+      { type: "p", text: "According to [Microsoft's support page on updating drivers](https://support.microsoft.com/en-us/windows/update-drivers-manually-in-windows-ec62f46c-ff14-c91d-eead-d7126dc1f7b6), the best way to get driver updates is automatically through Windows Update. It covers network adapters, printers, scanners and video cards, among others, and its drivers are normally up to date. Device Manager and the manufacturer's website are the other two routes, useful for a specific case. In other words: if Windows Update is up to date, you generally have nothing more to do." },
+      { type: "h2", text: "When should you update a driver?" },
+      { type: "ul", items: [
+        "A specific problem that the new version fixes: the manufacturer's release notes say so. If your symptoms are not listed, nothing proves the update will fix them.",
+        "A component that misbehaves right after a Windows update. Microsoft notes that if the problem appeared after an update through Windows Update, reinstalling the previous driver often fixes it: the right move may be to go back rather than forward.",
+        "A security or stability fix announced by the maker of the device or component.",
+        "New hardware, or a game whose page states a minimum graphics driver version.",
+        "A graphics driver that crashes repeatedly: this is the one case Nyctale spots by itself (see below).",
+      ] },
+      { type: "h2", text: "When is it better to hold off?" },
+      { type: "ul", items: [
+        "When everything works: an update adds risk with no visible benefit.",
+        "When a third-party tool offers to update everything at once. Microsoft asks you to avoid downloading drivers from any site other than the manufacturer's official one; a program that fetches them elsewhere falls outside that advice. The same caution applies to “optimisers”: see [clean your PC without dodgy optimisers](/blog/clean-your-pc-without-dodgy-optimisers).",
+        "Just before important work, an exam or a presentation: if the update goes wrong, you lose time at the worst moment.",
+        "When the problem is probably not a driver: a PC that is merely slow almost never needs another driver, see [why a PC is slow for no obvious reason](/blog/slow-computer-no-obvious-reason).",
+      ] },
+      { type: "h2", text: "How do you update a driver without taking risks?" },
+      { type: "p", text: "The order matters more than the tool:" },
+      { type: "ol", items: [
+        "Note the current version. Right-click the Start menu, open Device Manager, expand the component's category, right-click the device, Properties, Driver tab: the date and version are generally shown there. A screenshot is enough.",
+        "Prepare the safety net. If System Protection is on for your PC, create a restore point; otherwise at least back up your important files.",
+        "Try the automatic route first: right-click the device, Update driver, then “Search automatically for updated driver software”. If Windows finds nothing, Microsoft says it offers to search Windows Update.",
+        "Otherwise, go through the manufacturer. Download the driver from its official site, checking that it matches your Windows version and architecture (Microsoft stresses this), unzip it if needed, then in Update driver choose “Browse my computer for drivers” and point to the folder. If the installed driver is already the latest, Windows says so.",
+        "One driver at a time, then restart and test: if a problem appears, you know which one caused it.",
+      ] },
+      { type: "h2", text: "How do you roll back if things get worse?" },
+      { type: "p", text: "Three levels, from lightest to heaviest:" },
+      { type: "ul", items: [
+        "Roll Back Driver: Device Manager, right-click the device, Properties, Driver tab, “Roll Back Driver” button. You must be signed in with administrator rights, and the button only helps if a previous driver exists to restore.",
+        "Uninstall the device, then restart: Microsoft says Windows then tries to reinstall the driver by itself (some devices, such as printers, need a manual reinstall).",
+        "System Restore, if you created a restore point before installing: it brings Windows back to its earlier state.",
+      ] },
+      { type: "p", text: "If the PC no longer starts normally after the installation, [Safe Mode](/blog/windows-safe-mode-when-to-use-it-and-how-to-enter) lets you remove the driver; the page [Windows 11 crashes at startup](/blog/windows-11-crashes-at-startup) covers the other leads." },
+      { type: "h2", text: "What does Nyctale see, and what does it not see?" },
+      { type: "p", text: "Nyctale does not list your drivers, does not compare their version with a manufacturer's, does not say a driver is “outdated” and installs none: that information is not in what it reads. One case is watched. [The free analysis](/) looks in the Windows log, over 30 days, for event 4101 from the Display source, which means the display driver stopped responding and Windows had to restart it (a black screen for a few seconds, a game or video that freezes or closes)." },
+      { type: "p", text: "One isolated incident is ordinary. From two distinct incidents, Nyctale flags it and advises installing the latest driver from the manufacturer's website (NVIDIA, AMD or Intel); if crashes continue with a clean driver, it suggests having the graphics card, its cooling and its power supply checked. For any other component, symptoms and Windows' own tools are your guide. To read these events yourself, see [the Windows Event Viewer](/blog/windows-event-viewer-how-to-read-the-log)." },
+      { type: "h2", text: "What if the problem persists after the change?" },
+      { type: "p", text: "A fault that begins right after the update points to it: roll back and see whether the symptom disappears. If nothing changes, the driver was probably not the cause. Look elsewhere, for example with [PC freezes: hardware or software?](/blog/pc-freezes-hardware-or-software) or, after unexplained restarts, [PC restarts by itself](/blog/pc-restarts-by-itself)." },
+      { type: "h2", text: "Conclusion: one reason, one safety net" },
+      { type: "p", text: "A driver is updated for a specific reason, after noting the version and planning the way back, through Windows Update or the manufacturer's site, one component at a time. If you first want to know what Windows has logged on your PC (abrupt shutdowns, disk errors, graphics driver), [run Nyctale's free analysis](/)." },
+    ],
+    faq: [
+      { q: "Should I update all my drivers?", r: "No. Only when a specific reason justifies it: a problem fixed, a security fix, hardware or a game that requires it. Windows Update already handles most common drivers." },
+      { q: "Where can I safely download a driver?", r: "Through Windows Update, Device Manager or the manufacturer's official site. Microsoft asks you to avoid other sites." },
+      { q: "How do I go back to the old driver?", r: "Device Manager, the device's Properties, Driver tab, “Roll Back Driver” (administrator rights required). Otherwise uninstall the device and restart, or use System Restore." },
+      { q: "Are driver-updater programs safe?", r: "We have not tested them. Microsoft recommends downloading drivers only from the manufacturer's official site: a tool that fetches them elsewhere falls outside that advice." },
+      { q: "Does Nyctale update drivers?", r: "No. It neither lists nor installs them. It only flags repeated graphics driver crashes read from the Windows log." },
+    ],
+    liens: ["windows-11-blue-screen-fix", "windows-11-crashes-at-startup", "windows-safe-mode-when-to-use-it-and-how-to-enter", "windows-event-viewer-how-to-read-the-log"]
   },
 ];

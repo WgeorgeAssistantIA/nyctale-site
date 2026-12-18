@@ -166,7 +166,7 @@ export const seoFrArticles: Article[] = [
         r: "Nyctale repère les signes dans le journal de Windows et nomme la cause probable. Quand elle est logicielle, il vous guide pour la corriger ; quand elle est matérielle, il vous le dit, car aucun logiciel ne remplace une barrette ou un disque.",
       },
     ],
-    liens: ["disque-dur-va-lacher-signes", "pc-qui-rame-sans-raison", "ventilateur-qui-ne-sarrete-plus", "pc-qui-redemarre-tout-seul", "windows-11-plante-au-demarrage", "observateur-d-evenements-windows-lire-le-journal", "mode-sans-echec-windows-quand-l-utiliser-et-comment-y-entrer"],
+    liens: ["disque-dur-va-lacher-signes", "pc-qui-rame-sans-raison", "ventilateur-qui-ne-sarrete-plus", "pc-qui-redemarre-tout-seul", "windows-11-plante-au-demarrage", "observateur-d-evenements-windows-lire-le-journal", "mode-sans-echec-windows-quand-l-utiliser-et-comment-y-entrer", "pilotes-quand-les-mettre-a-jour-quand-s-abstenir"],
   },
   {
     slug: "disque-dur-va-lacher-signes",
@@ -1865,7 +1865,7 @@ export const seoFrArticles: Article[] = [
       { q: "Dois-je réinstaller Windows ?", r: "En dernier recours, après avoir sauvegardé ce qui peut l'être." },
       { q: "Le problème peut-il venir du disque ?", r: "Oui, un disque défaillant provoque des blocages au démarrage." },
     ],
-    liens: ["ecran-bleu-windows-11", "pc-qui-redemarre-tout-seul", "disque-dur-va-lacher-signes", "duree-de-vie-d-un-ssd-lire-l-usure-et-la-sante", "observateur-d-evenements-windows-lire-le-journal", "mode-sans-echec-windows-quand-l-utiliser-et-comment-y-entrer"]
+    liens: ["ecran-bleu-windows-11", "pc-qui-redemarre-tout-seul", "disque-dur-va-lacher-signes", "duree-de-vie-d-un-ssd-lire-l-usure-et-la-sante", "observateur-d-evenements-windows-lire-le-journal", "mode-sans-echec-windows-quand-l-utiliser-et-comment-y-entrer", "pilotes-quand-les-mettre-a-jour-quand-s-abstenir"]
   },
   {
     slug: "acheter-un-pc-d-occasion-checklist-de-controle",
@@ -2066,7 +2066,7 @@ export const seoFrArticles: Article[] = [
       { q: "Toutes les erreurs du journal sont-elles graves ?", r: "Non. Un PC sain en affiche quelques-unes, surtout au démarrage. Ce qui compte, ce sont les erreurs répétées, celles qui coïncident avec votre symptôme, et les événements critiques." },
       { q: "Nyctale lit-il le journal d'événements ?", r: "Oui, il lit dans le journal Système, sur 30 jours, les arrêts anormaux (41, 6008, 1001), les erreurs de disque et les erreurs matérielles, puis les résume en clair. Il ne remplace pas l'observateur pour une panne inhabituelle." },
     ],
-    liens: ["ecran-bleu-windows-11", "pc-qui-redemarre-tout-seul", "meilleurs-logiciels-gratuits-diagnostic-pc", "windows-11-plante-au-demarrage"]
+    liens: ["ecran-bleu-windows-11", "pc-qui-redemarre-tout-seul", "meilleurs-logiciels-gratuits-diagnostic-pc", "windows-11-plante-au-demarrage", "pilotes-quand-les-mettre-a-jour-quand-s-abstenir"]
   },
   {
     slug: "nettoyer-son-pc-sans-optimiseurs-douteux",
@@ -2204,6 +2204,70 @@ export const seoFrArticles: Article[] = [
       { q: "Le mode sans échec efface-t-il mes fichiers ?", r: "Non, il ne supprime rien : c'est seulement une autre façon de démarrer Windows. Sauvegardez quand même vos fichiers si le disque ou le démarrage vous inquiète." },
       { q: "Mon PC reste en mode sans échec à chaque démarrage, que faire ?", r: "Ouvrez msconfig (Windows + R), onglet Démarrer, décochez « Démarrage sécurisé », validez et redémarrez." },
     ],
-    liens: ["windows-11-plante-au-demarrage", "ecran-bleu-windows-11", "programmes-au-demarrage-lesquels-desactiver", "observateur-d-evenements-windows-lire-le-journal"]
+    liens: ["windows-11-plante-au-demarrage", "ecran-bleu-windows-11", "programmes-au-demarrage-lesquels-desactiver", "observateur-d-evenements-windows-lire-le-journal", "pilotes-quand-les-mettre-a-jour-quand-s-abstenir"]
+  },
+  {
+    slug: "pilotes-quand-les-mettre-a-jour-quand-s-abstenir",
+    lang: "fr",
+    traduction: "drivers-when-to-update-and-when-to-hold-off",
+    title: "Pilotes : quand les mettre à jour, quand s'abstenir",
+    seoTitle: "Mettre à jour ses pilotes Windows : quand et comment",
+    excerpt: "Faut-il mettre à jour tous ses pilotes ? Rarement. Les cas où c'est utile, comment le faire sans risque avec les outils de Windows, et comment revenir au pilote précédent si le problème empire.",
+    date: "2026-12-18",
+    readMin: 8,
+    blocks: [
+      { type: "p", text: "Mettez un pilote à jour quand une raison précise le justifie : un problème que la nouvelle version corrige, un correctif de sécurité annoncé par le fabricant, ou un matériel ou un jeu qui exige une version récente. Quand tout fonctionne, laissez-le tranquille : une mise à jour peut aussi introduire un défaut, et Windows Update s'occupe déjà de la plupart des pilotes courants. Avant tout changement, notez la version actuelle et sachez comment revenir en arrière." },
+      { type: "p", text: "Les programmes qui promettent de « mettre à jour tous vos pilotes en un clic » séduisent, mais ils répondent à un besoin que la plupart des PC n'ont pas. Cet article donne une méthode : qui met déjà vos pilotes à jour, dans quels cas agir, comment le faire proprement avec les outils de Windows, comment annuler, et ce que Nyctale peut (et ne peut pas) vous dire sur le sujet." },
+      { type: "h2", text: "Qu'est-ce qu'un pilote, et qui met déjà les vôtres à jour ?" },
+      { type: "p", text: "Un pilote est le petit logiciel qui permet à Windows de dialoguer avec un composant ou un périphérique : carte graphique, carte son, Wi-Fi, imprimante, pavé tactile. Quand il fonctionne mal, les symptômes vont du simple défaut d'affichage au plantage, voire à l'écran bleu : un pilote figure parmi les causes les plus courantes, comme l'explique [la page sur l'écran bleu sous Windows 11](/blog/ecran-bleu-windows-11)." },
+      { type: "p", text: "Selon la [page de support de Microsoft sur la mise à jour des pilotes](https://support.microsoft.com/fr-fr/windows/mettre-%C3%A0-jour-les-pilotes-manuellement-dans-windows-ec62f46c-ff14-c91d-eead-d7126dc1f7b6), la meilleure façon d'obtenir des mises à jour de pilotes est de passer automatiquement par Windows Update. Il couvre notamment les cartes réseau, les imprimantes, les scanners et les cartes vidéo, et ses pilotes sont normalement récents. Le Gestionnaire de périphériques et le site du fabricant sont les deux autres voies, utiles pour un cas précis. Autrement dit : si Windows Update est à jour, vous n'avez en général rien de plus à faire." },
+      { type: "h2", text: "Quand faut-il mettre à jour un pilote ?" },
+      { type: "ul", items: [
+        "Un problème précis que la nouvelle version corrige : les notes de version du fabricant le disent. Si vos symptômes n'y figurent pas, rien ne prouve que la mise à jour les réglera.",
+        "Un composant qui se comporte mal juste après une mise à jour de Windows. Microsoft précise que, si le problème est apparu après une mise à jour par Windows Update, réinstaller le pilote précédent le résout souvent : le bon geste peut donc être de revenir en arrière plutôt que d'avancer.",
+        "Un correctif de sécurité ou de stabilité annoncé par le fabricant de l'appareil ou du composant.",
+        "Un matériel neuf, ou un jeu dont la page indique une version minimale du pilote graphique.",
+        "Un pilote graphique qui plante à répétition : c'est le seul cas que Nyctale repère lui-même (voir plus bas).",
+      ] },
+      { type: "h2", text: "Quand vaut-il mieux s'abstenir ?" },
+      { type: "ul", items: [
+        "Quand tout fonctionne : une mise à jour apporte un risque sans bénéfice visible.",
+        "Quand un outil tiers propose de tout mettre à jour d'un coup. Microsoft demande d'éviter de télécharger des pilotes ailleurs que sur le site officiel du fabricant ; un programme qui va les chercher ailleurs sort de ce cadre. Même réflexe de prudence pour les « optimiseurs » : voir [nettoyer son PC sans optimiseurs douteux](/blog/nettoyer-son-pc-sans-optimiseurs-douteux).",
+        "Juste avant un travail important, un examen ou une présentation : si la mise à jour se passe mal, vous perdez du temps au pire moment.",
+        "Quand le problème n'est probablement pas un pilote : un PC simplement lent n'a presque jamais besoin d'un autre pilote, voir [pourquoi un PC rame sans raison](/blog/pc-qui-rame-sans-raison).",
+      ] },
+      { type: "h2", text: "Comment mettre à jour un pilote sans prendre de risque ?" },
+      { type: "p", text: "L'ordre compte plus que l'outil :" },
+      { type: "ol", items: [
+        "Notez la version actuelle. Faites un clic droit sur le menu Démarrer, ouvrez le Gestionnaire de périphériques, développez la catégorie du composant, faites un clic droit sur l'appareil, Propriétés, onglet Pilote : la date et la version s'y affichent en général. Une capture d'écran suffit.",
+        "Prévoyez le filet de sécurité. Si la protection du système est activée sur votre PC, créez un point de restauration ; sinon, sauvegardez au moins vos fichiers importants.",
+        "Essayez d'abord la voie automatique : clic droit sur l'appareil, Mettre à jour le pilote, puis « Rechercher automatiquement un pilote logiciel mis à jour ». Si Windows n'en trouve pas, Microsoft indique qu'il propose de chercher dans Windows Update.",
+        "Sinon, passez par le fabricant. Téléchargez le pilote sur son site officiel, en vérifiant qu'il correspond à votre version et à l'architecture de Windows (Microsoft insiste sur ce point), décompressez-le si besoin, puis dans Mettre à jour le pilote choisissez « Rechercher des pilotes sur mon ordinateur » et indiquez le dossier. Si le pilote installé est déjà le plus récent, Windows l'affiche.",
+        "Un seul pilote à la fois, puis redémarrez et testez : si un problème apparaît, vous savez lequel est en cause.",
+      ] },
+      { type: "h2", text: "Comment revenir en arrière si le problème empire ?" },
+      { type: "p", text: "Trois niveaux, du plus léger au plus lourd :" },
+      { type: "ul", items: [
+        "Version précédente du pilote : Gestionnaire de périphériques, clic droit sur l'appareil, Propriétés, onglet Pilote, bouton « Version précédente du pilote ». Il faut être connecté avec des droits d'administrateur, et le bouton ne sert que s'il existe un pilote précédent à rétablir.",
+        "Désinstaller l'appareil, puis redémarrer : Microsoft indique que Windows tente alors de réinstaller le pilote tout seul (certains appareils, comme les imprimantes, demandent une réinstallation manuelle).",
+        "Restauration du système, si vous avez créé un point avant l'installation : elle ramène Windows à l'état d'avant.",
+      ] },
+      { type: "p", text: "Si le PC ne démarre plus normalement après l'installation, le [mode sans échec](/blog/mode-sans-echec-windows-quand-l-utiliser-et-comment-y-entrer) permet de retirer le pilote ; la page [Windows 11 plante au démarrage](/blog/windows-11-plante-au-demarrage) détaille les autres pistes." },
+      { type: "h2", text: "Que voit Nyctale, et que ne voit-il pas ?" },
+      { type: "p", text: "Nyctale ne liste pas vos pilotes, ne compare pas leur version à celle d'un fabricant, ne dit pas qu'un pilote est « périmé » et n'en installe aucun : cette information n'est pas dans ce qu'il lit. Un seul cas est surveillé. [L'analyse gratuite](/) cherche dans le journal de Windows, sur 30 jours, l'événement 4101 de la source Display, qui signifie que le pilote d'affichage a cessé de répondre et que Windows a dû le relancer (écran noir quelques secondes, jeu ou vidéo qui se fige ou se ferme)." },
+      { type: "p", text: "Un incident isolé est banal. À partir de deux incidents distincts, Nyctale le signale et conseille d'installer le dernier pilote depuis le site du fabricant (NVIDIA, AMD ou Intel) ; si les plantages continuent avec un pilote propre, il invite à faire vérifier la carte graphique, son refroidissement et son alimentation. Pour tout autre composant, ce sont les symptômes et les outils de Windows qui guident. Pour lire ces événements vous-même, voir [l'observateur d'événements de Windows](/blog/observateur-d-evenements-windows-lire-le-journal)." },
+      { type: "h2", text: "Que faire si le problème persiste après le changement ?" },
+      { type: "p", text: "Un défaut qui commence juste après la mise à jour pointe vers elle : revenez en arrière et regardez si le symptôme disparaît. S'il ne change pas, le pilote n'était sans doute pas en cause. Cherchez alors ailleurs, par exemple avec [PC qui freeze : matériel ou logiciel ?](/blog/pc-qui-freeze-materiel-ou-logiciel) ou, après des redémarrages inexpliqués, [PC qui redémarre tout seul](/blog/pc-qui-redemarre-tout-seul)." },
+      { type: "h2", text: "Conclusion : une raison, un filet de sécurité" },
+      { type: "p", text: "Un pilote se met à jour pour une raison précise, après avoir noté la version et prévu le retour en arrière, par Windows Update ou le site du fabricant, un composant à la fois. Si vous voulez d'abord savoir ce que Windows a journalisé sur votre PC (arrêts brutaux, erreurs de disque, pilote graphique), [lancez l'analyse gratuite de Nyctale](/)." },
+    ],
+    faq: [
+      { q: "Faut-il mettre à jour tous ses pilotes ?", r: "Non. Seulement quand une raison précise le justifie : un problème corrigé, un correctif de sécurité, un matériel ou un jeu qui l'exige. Windows Update gère déjà la plupart des pilotes courants." },
+      { q: "Où télécharger un pilote en sécurité ?", r: "Via Windows Update, le Gestionnaire de périphériques ou le site officiel du fabricant. Microsoft demande d'éviter les autres sites." },
+      { q: "Comment revenir à l'ancien pilote ?", r: "Gestionnaire de périphériques, Propriétés de l'appareil, onglet Pilote, « Version précédente du pilote » (droits d'administrateur requis). Sinon, désinstallez l'appareil et redémarrez, ou utilisez une restauration du système." },
+      { q: "Les logiciels de mise à jour de pilotes sont-ils sûrs ?", r: "Nous ne les avons pas testés. Microsoft recommande de ne télécharger les pilotes que sur le site officiel du fabricant : un outil qui les récupère ailleurs sort de ce conseil." },
+      { q: "Nyctale met-il à jour les pilotes ?", r: "Non. Il ne les liste ni ne les installe. Il signale seulement des plantages répétés du pilote graphique lus dans le journal de Windows." },
+    ],
+    liens: ["ecran-bleu-windows-11", "windows-11-plante-au-demarrage", "mode-sans-echec-windows-quand-l-utiliser-et-comment-y-entrer", "observateur-d-evenements-windows-lire-le-journal"]
   },
 ];

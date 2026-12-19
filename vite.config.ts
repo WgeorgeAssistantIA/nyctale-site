@@ -26,14 +26,21 @@ export default defineConfig({
       "/downloads/Nyctale-x86_64.AppImage": { redirect: { to: "https://github.com/WgeorgeAssistantIA/nyctale-downloads/releases/download/v1.0.2/Nyctale-x86_64.AppImage", statusCode: 302 } },
       "/downloads/Nyctale-1.0.2-linux-x86_64.tar.gz": { redirect: { to: "https://github.com/WgeorgeAssistantIA/nyctale-downloads/releases/download/v1.0.2/Nyctale-1.0.2-linux-x86_64.tar.gz", statusCode: 302 } },
       "/downloads/Nyctale-Setup-1.0.2.exe": { redirect: { to: "https://github.com/WgeorgeAssistantIA/nyctale-downloads/releases/download/v1.0.8/Nyctale-Setup-1.0.8.exe", statusCode: 302 } },
+      // CDN cache for SSR pages: Vercel serves repeat visits (bots included) from cache
+      // instead of running the function (Hobby Active CPU quota). Content updates appear
+      // within ~1h of a request, and immediately after a new deployment.
       "/**": {
         headers: {
+          "Cache-Control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
           "X-Content-Type-Options": "nosniff",
           "X-Frame-Options": "SAMEORIGIN",
           "Referrer-Policy": "strict-origin-when-cross-origin",
           "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
         },
       },
+      "/assets/**": { headers: { "Cache-Control": "public, max-age=31536000, immutable" } },
+      "/api/**": { headers: { "Cache-Control": "no-store" } },
+      "/nyp/**": { headers: { "Cache-Control": "no-store" } },
     },
   },
 });

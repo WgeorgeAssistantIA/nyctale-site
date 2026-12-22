@@ -123,6 +123,11 @@ export const CTA_ARTICLES: Record<string, CtaArticle> = {
     texte:
       "Nyctale lit en 19 secondes les plantages du pilote graphique, les arrêts brutaux et les erreurs de disque que Windows a journalisés sur 30 jours. Il ne liste pas vos pilotes et n'en installe aucun.",
   },
+  "demarrage-rapide-windows-pc-qui-ne-s-eteint-pas-vraiment": {
+    titre: "Votre PC a-t-il vraiment redémarré ?",
+    texte:
+      "Nyctale lit en 19 secondes si le démarrage rapide est actif, depuis combien de jours Windows tourne sans vrai redémarrage et combien d'arrêts ont eu lieu depuis. Il ne juge pas si c'est la cause de votre problème.",
+  },
   // --- EN ---
   "fan-that-never-stops-spinning": {
     titre: "Dust or a program running in the background?",
@@ -233,5 +238,10 @@ export const CTA_ARTICLES: Record<string, CtaArticle> = {
     titre: "Is your graphics driver crashing?",
     texte:
       "In 19 seconds Nyctale reads the graphics driver crashes, abrupt shutdowns and disk errors Windows logged over 30 days. It does not list your drivers and installs none.",
+  },
+  "windows-fast-startup-why-your-pc-never-fully-shuts-down": {
+    titre: "Has your PC really restarted?",
+    texte:
+      "In 19 seconds Nyctale reads whether Fast Startup is on, how many days Windows has run without a real restart and how many shutdowns happened since. It does not judge whether that is the cause of your problem.",
   },
 };

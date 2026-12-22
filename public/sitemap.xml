@@ -396,4 +396,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://nyctale.fr/blog/demarrage-rapide-windows-pc-qui-ne-s-eteint-pas-vraiment</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nyctale.fr/blog/windows-fast-startup-why-your-pc-never-fully-shuts-down</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

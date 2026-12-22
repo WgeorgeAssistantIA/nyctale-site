@@ -1257,7 +1257,7 @@ export const articles: Article[] = [
         r: "C'est la durée de la phase matérielle du démarrage, avant que Windows ne prenne la main. Quelques secondes sont normales ; au-delà de 15 à 20 secondes, un périphérique branché ou un réglage du BIOS est en cause, pas Windows.",
       },
     ],
-    liens: ["programmes-au-demarrage-lesquels-desactiver", "pc-qui-rame-sans-raison", "disque-a-100-pourcent-windows", "windows-11-lent-apres-mise-a-jour", "disque-dur-va-lacher-signes", "meilleurs-logiciels-gratuits-diagnostic-pc", "ecran-bleu-windows-11"],
+    liens: ["programmes-au-demarrage-lesquels-desactiver", "pc-qui-rame-sans-raison", "disque-a-100-pourcent-windows", "windows-11-lent-apres-mise-a-jour", "disque-dur-va-lacher-signes", "meilleurs-logiciels-gratuits-diagnostic-pc", "ecran-bleu-windows-11", "demarrage-rapide-windows-pc-qui-ne-s-eteint-pas-vraiment"],
   },
 
   // -------------------------------------------------------------------
@@ -1715,7 +1715,7 @@ export const articles: Article[] = [
         r: "It's the duration of the hardware stage of startup, before Windows takes over. A few seconds is normal; beyond 15 to 20 seconds, a connected device or a BIOS setting is to blame, not Windows.",
       },
     ],
-    liens: ["startup-programs-which-ones-to-disable", "slow-computer-no-obvious-reason", "disk-100-percent-windows", "windows-11-slow-after-update", "failing-hard-drive-signs", "best-free-pc-diagnostic-tools", "windows-11-blue-screen-fix"],
+    liens: ["startup-programs-which-ones-to-disable", "slow-computer-no-obvious-reason", "disk-100-percent-windows", "windows-11-slow-after-update", "failing-hard-drive-signs", "best-free-pc-diagnostic-tools", "windows-11-blue-screen-fix", "windows-fast-startup-why-your-pc-never-fully-shuts-down"],
   },
   {
     slug: "windows-11-slow-after-update",

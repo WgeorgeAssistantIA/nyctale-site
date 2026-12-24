@@ -211,7 +211,7 @@ export const articles: Article[] = [
         r: "Oui, c'est souvent la meilleure amélioration possible sur un PC de plus de cinq ans : démarrage et ouverture des programmes plusieurs fois plus rapides, pour environ 40 à 70 € de pièce.",
       },
     ],
-    liens: ["meilleurs-logiciels-gratuits-diagnostic-pc", "pc-lent-au-demarrage", "programmes-au-demarrage-lesquels-desactiver", "disque-a-100-pourcent-windows", "windows-11-lent-apres-mise-a-jour", "avant-dacheter-un-pc-neuf", "disque-dur-va-lacher-signes", "ecran-bleu-windows-11", "memoire-ram-saturee-comment-la-lire", "avant-de-formater-son-pc-ce-qu-une-analyse-peut-eviter"],
+    liens: ["meilleurs-logiciels-gratuits-diagnostic-pc", "pc-lent-au-demarrage", "programmes-au-demarrage-lesquels-desactiver", "disque-a-100-pourcent-windows", "windows-11-lent-apres-mise-a-jour", "avant-dacheter-un-pc-neuf", "disque-dur-va-lacher-signes", "ecran-bleu-windows-11", "memoire-ram-saturee-comment-la-lire", "avant-de-formater-son-pc-ce-qu-une-analyse-peut-eviter", "antimalware-service-executable-processeur-100"],
   },
   {
     slug: "slow-computer-no-obvious-reason",
@@ -363,7 +363,7 @@ export const articles: Article[] = [
         r: "Yes, it's often the single best upgrade for a PC older than five years: startup and program launches several times faster, for about €40 to €70 in parts.",
       },
     ],
-    liens: ["best-free-pc-diagnostic-tools", "slow-pc-startup", "startup-programs-which-ones-to-disable", "disk-100-percent-windows", "windows-11-slow-after-update", "before-buying-a-new-pc", "failing-hard-drive-signs", "windows-11-blue-screen-fix", "ram-full-how-to-read-memory-usage", "before-reformatting-your-pc-what-a-diagnostic-can-save-you"],
+    liens: ["best-free-pc-diagnostic-tools", "slow-pc-startup", "startup-programs-which-ones-to-disable", "disk-100-percent-windows", "windows-11-slow-after-update", "before-buying-a-new-pc", "failing-hard-drive-signs", "windows-11-blue-screen-fix", "ram-full-how-to-read-memory-usage", "before-reformatting-your-pc-what-a-diagnostic-can-save-you", "antimalware-service-executable-high-cpu"],
   },
 
   // -------------------------------------------------------------------
@@ -422,7 +422,7 @@ export const articles: Article[] = [
         type: "ul",
         items: [
           "TiWorker ou TrustedInstaller : installation d'une mise à jour Windows.",
-          "MsMpEng : analyse antivirus de Microsoft Defender.",
+          "MsMpEng : analyse antivirus de Microsoft Defender ([pourquoi il monte si haut](/blog/antimalware-service-executable-processeur-100)).",
           "SearchIndexer : indexation de vos fichiers pour la recherche.",
           "OneDrive ou Dropbox : synchronisation de vos fichiers.",
         ],
@@ -594,7 +594,7 @@ export const articles: Article[] = [
         type: "ul",
         items: [
           "TiWorker or TrustedInstaller: a Windows update being installed.",
-          "MsMpEng: a Microsoft Defender antivirus scan.",
+          "MsMpEng: a Microsoft Defender antivirus scan ([why it climbs so high](/blog/antimalware-service-executable-high-cpu)).",
           "SearchIndexer: your files being indexed for search.",
           "OneDrive or Dropbox: your files being synced.",
         ],
@@ -1086,7 +1086,7 @@ export const articles: Article[] = [
         r: "Parce que le pourcentage mesure le temps d'occupation (temps d'attente des lectures/écritures), pas le débit en Mo/s. Mille minuscules fichiers lus sur un disque dur mécanique, un secteur difficile à relire ou un pilote de stockage bloqué suffisent à afficher 100 % d'activité avec un débit quasi nul.",
       },
     ],
-    liens: ["disque-dur-va-lacher-signes", "pc-lent-au-demarrage", "ecran-bleu-windows-11", "meilleurs-logiciels-gratuits-diagnostic-pc", "memoire-ram-saturee-comment-la-lire", "un-antivirus-ralentit-il-vraiment-un-pc"],
+    liens: ["disque-dur-va-lacher-signes", "pc-lent-au-demarrage", "ecran-bleu-windows-11", "meilleurs-logiciels-gratuits-diagnostic-pc", "memoire-ram-saturee-comment-la-lire", "un-antivirus-ralentit-il-vraiment-un-pc", "antimalware-service-executable-processeur-100"],
   },
 
   // -------------------------------------------------------------------
@@ -1548,7 +1548,7 @@ export const articles: Article[] = [
         r: "Because the percentage measures active busy time (queue wait time), not transfer speed in MB/s. Hundreds of tiny random reads on an HDD, a bad sector being retried, or a stuck storage driver can hold Active Time at 100% with nearly 0 MB/s throughput.",
       },
     ],
-    liens: ["failing-hard-drive-signs", "slow-pc-startup", "windows-11-blue-screen-fix", "best-free-pc-diagnostic-tools", "ram-full-how-to-read-memory-usage", "does-antivirus-really-slow-down-a-pc"],
+    liens: ["failing-hard-drive-signs", "slow-pc-startup", "windows-11-blue-screen-fix", "best-free-pc-diagnostic-tools", "ram-full-how-to-read-memory-usage", "does-antivirus-really-slow-down-a-pc", "antimalware-service-executable-high-cpu"],
   },
   {
     slug: "slow-pc-startup",

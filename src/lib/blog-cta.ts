@@ -128,6 +128,11 @@ export const CTA_ARTICLES: Record<string, CtaArticle> = {
     texte:
       "Nyctale lit en 19 secondes si le démarrage rapide est actif, depuis combien de jours Windows tourne sans vrai redémarrage et combien d'arrêts ont eu lieu depuis. Il ne juge pas si c'est la cause de votre problème.",
   },
+  "antimalware-service-executable-processeur-100": {
+    titre: "Et si Defender n'était pas le vrai problème ?",
+    texte:
+      "Nyctale vérifie en 19 secondes les autres suspects : mémoire saturée, disque fatigué ou presque plein, surchauffe, programmes au démarrage. Il ne mesure pas le service de Defender sans droits d'administrateur.",
+  },
   // --- EN ---
   "fan-that-never-stops-spinning": {
     titre: "Dust or a program running in the background?",
@@ -243,5 +248,10 @@ export const CTA_ARTICLES: Record<string, CtaArticle> = {
     titre: "Has your PC really restarted?",
     texte:
       "In 19 seconds Nyctale reads whether Fast Startup is on, how many days Windows has run without a real restart and how many shutdowns happened since. It does not judge whether that is the cause of your problem.",
+  },
+  "antimalware-service-executable-high-cpu": {
+    titre: "What if Defender isn't the real problem?",
+    texte:
+      "In 19 seconds Nyctale checks the other suspects: saturated memory, a tired or nearly full disk, overheating, startup programs. It cannot measure the Defender service without administrator rights.",
   },
 };

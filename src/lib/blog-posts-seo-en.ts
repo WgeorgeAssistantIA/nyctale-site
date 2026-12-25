@@ -1483,6 +1483,7 @@ export const seoEnArticles: Article[] = [
       alt: "Three levels of PC noise severity: normal (fan rising under load, soft hard drive scratching while reading), keep an eye on it (loud fan at idle, fan rubbing or ticking, high-pitched whine in games) and act now (repeated hard drive clicks, electrical crack or burning smell, beeps and a PC that will not start)"
     },
     date: "2026-11-10",
+    updated: "2026-12-25",
     readMin: 8,
     blocks: [
       { type: "p", text: "Repeated clicking from the hard drive is the most serious noise: back up your data right away. A whoosh that rises and falls with activity is normal; if it stays loud at idle, a program or dust is making the machine hot. A high-pitched whine that changes with load, especially in games, is usually coil whine: annoying, rarely dangerous. Before you worry, locate the source and note when the noise appears." },
@@ -1496,6 +1497,13 @@ export const seoEnArticles: Article[] = [
         "Note the exact moment: only at startup, when going to sleep, in games, all the time. If you can, record the noise with your phone; a repair shop will identify it faster.",
       ] },
       { type: "p", text: "Never stop a fan with your finger or an object to “test” it: you could break a blade or let the machine overheat. Switching the computer off and checking for a cable or dust in a fan is safer." },
+      { type: "h2", text: "Why is my PC making a clicking noise?" },
+      { type: "p", text: "A clicking noise from a PC usually comes from a mechanical hard drive or from a fan. If your PC has a hard drive and the click is new and keeps repeating, back up your files first. If it only has an SSD, look for a cable or dust touching a fan. A muffled click is just harder to locate: the case or the desk dampens the sound, so it does not tell you which part is responsible." },
+      { type: "ul", items: [
+        "Repeated clicks, with files that open slowly or a PC that freezes: suspect the hard drive and back up right away.",
+        "Fast, regular ticking that speeds up and slows down with the airflow: something is touching a fan.",
+        "A single click when the PC turns on, shuts down or goes to sleep: usually normal, from the hard drive parking its heads or a relay in the power supply.",
+      ] },
       { type: "h2", text: "Is a clicking or grinding hard drive serious?" },
       { type: "p", text: "It depends on the kind of click. A mechanical hard drive has spinning platters and a read head that moves. Soft, discreet scratching while it reads or writes is normal: that is the head positioning itself. A slightly louder click when the PC shuts down or goes to sleep, as the heads park, is normal too. The manufacturer Seagate describes these sounds on its page about [identifying hard drive sounds](https://www.seagate.com/support/kb/identifying-hard-drive-sounds-and-determining-what-they-mean/)." },
       { type: "p", text: "What should alarm you is a new, regular noise: a sharp click repeating every few seconds, a metallic grinding or scraping, or a drive that spins up, stops and spins up again in a loop, sometimes while the PC freezes. These symptoms often signal a mechanical failure in progress." },
@@ -1542,6 +1550,7 @@ export const seoEnArticles: Article[] = [
       { type: "p", text: "A PC noise is judged by its source and by when it appears. A clicking hard drive comes before everything else: back up first. The fan almost always tells a story about heat, software or physical. A high-pitched whine is usually a nuisance, not a failure, and vibrations are fixed with a screwdriver. To check in a few seconds the state of your drives and what is heating up your machine, [Nyctale's free analysis](/en) reads these signals without changing anything." },
     ],
     faq: [
+      { q: "Why is my PC making a muffled clicking noise?", r: "Most often because of a mechanical hard drive or a cable or dust touching a fan, with the case dampening the sound. If your PC has a hard drive and the click is new and repeats, back up your files before looking any further." },
       { q: "My hard drive is clicking, what should I do?", r: "If the clicks are regular and new, or if there is grinding, back up your important files immediately, then use the drive as little as possible. Soft scratching during reads is normal." },
       { q: "Why is my fan loud when I am not doing anything?", r: "Because the processor is still getting hot: a program is looping in the background, or heat is not removed well because of dust or a blocked vent. Task Manager tells the two apart." },
       { q: "What is coil whine?", r: "A high-pitched whine produced by the coils in power circuits, mainly on the graphics card or power supply, which varies with load. Annoying but generally harmless; capping the frame rate often reduces it." },

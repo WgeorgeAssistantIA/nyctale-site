@@ -133,6 +133,11 @@ export const CTA_ARTICLES: Record<string, CtaArticle> = {
     texte:
       "Nyctale vérifie en 19 secondes les autres suspects : mémoire saturée, disque fatigué ou presque plein, surchauffe, programmes au démarrage. Il ne mesure pas le service de Defender sans droits d'administrateur.",
   },
+  "pc-neuf-que-faire-en-premier": {
+    titre: "Votre PC neuf rame encore après une nuit branché ?",
+    texte:
+      "En 19 secondes, Nyctale regarde la mémoire, le disque, les programmes au démarrage et les applications qui s'emballent. Il ne juge pas la solidité d'un PC tout neuf : son journal est encore presque vide.",
+  },
   // --- EN ---
   "fan-that-never-stops-spinning": {
     titre: "Dust or a program running in the background?",
@@ -253,5 +258,10 @@ export const CTA_ARTICLES: Record<string, CtaArticle> = {
     titre: "What if Defender isn't the real problem?",
     texte:
       "In 19 seconds Nyctale checks the other suspects: saturated memory, a tired or nearly full disk, overheating, startup programs. It cannot measure the Defender service without administrator rights.",
+  },
+  "new-pc-what-to-do-first": {
+    titre: "Is your new PC still slow after a night plugged in?",
+    texte:
+      "In 19 seconds Nyctale checks memory, the drive, startup programs and applications running wild. It cannot judge how sturdy a brand-new PC is: its log is still almost empty.",
   },
 };

@@ -379,7 +379,7 @@ export const articles: Article[] = [
       "Pourquoi le ventilateur de votre ordinateur (ou PC portable) tourne en permanence ou part sans raison ? Les 7 causes, le test en 5 min et les solutions.",
     image: { src: "/images/blog/nyctale-ventilateur-fr.jpg", alt: "Ventilateur de PC qui tourne à fond : causes et solutions : 3 questions à se poser — Juste après l'allumage ou une mise à jour ? ; Un programme occupe le processeur ? ; Il souffle quand rien ne tourne ?" },
     date: "2026-08-08",
-    updated: "2026-11-10",
+    updated: "2026-12-25",
     readMin: 9,
     blocks: [
       {
@@ -400,6 +400,10 @@ export const articles: Article[] = [
         ],
       },
       { type: "h2", text: "Pourquoi le ventilateur de mon ordinateur tourne en permanence (ou part sans raison) ?" },
+      {
+        type: "p",
+        text: "Si les ventilateurs de votre ordinateur partent sans raison apparente, c'est que le processeur chauffe. Le plus souvent, un programme ou une tâche Windows travaille en arrière-plan. Si le Gestionnaire des tâches ne montre rien d'anormal, cherchez plutôt de la poussière, une aération bouchée ou une pâte thermique usée.",
+      },
       {
         type: "p",
         text: "Un ventilateur n'accélère que pour une raison : la température monte. Le vrai sujet n'est donc pas le ventilateur, mais ce qui fait chauffer le processeur. Il n'existe que deux familles de causes : un composant qui travaille trop (cause logicielle), ou une chaleur qui s'évacue mal (cause physique). Voici les sept situations qu'on rencontre le plus souvent.",
@@ -527,6 +531,10 @@ export const articles: Article[] = [
         r: "Soit un programme travaille en arrière-plan sans fenêtre visible (mise à jour Windows Update, analyse antivirus, processus bloqué comme TextInputHost), soit l'air circule mal (poussière dans le radiateur, portable posé sur un lit ou un canapé). Le Gestionnaire des tâches (Ctrl + Maj + Échap) permet de trancher en dix secondes.",
       },
       {
+        q: "Pourquoi le ventilateur de mon PC tourne à fond au démarrage ?",
+        r: "Juste après l'allumage, Windows rattrape souvent son retard : mises à jour, analyse antivirus, indexation. Si le bruit s'arrête au bout de 20 à 40 minutes, il n'y a rien à faire. S'il revient à chaque démarrage et dure, vérifiez les programmes lancés au démarrage, puis la poussière.",
+      },
+      {
         q: "Combien coûte un nettoyage de PC chez un réparateur ?",
         r: "En général 50 à 80 € pour un nettoyage complet avec remplacement de la pâte thermique. C'est souvent la bonne solution pour un portable de plus de quatre ans qui souffle même au repos.",
       },
@@ -551,7 +559,7 @@ export const articles: Article[] = [
       "Why does your PC or laptop fan keep running constantly at full speed for no reason? The 7 common causes, a 5-minute check to find yours, and how to fix it.",
     image: { src: "/images/blog/nyctale-ventilateur-en.jpg", alt: "PC fan always running at full speed: causes and fixes : 3 questions to ask — Right after startup or an update? ; Is a program using the processor? ; Loud even when nothing is running?" },
     date: "2026-08-08",
-    updated: "2026-11-10",
+    updated: "2026-12-25",
     readMin: 9,
     blocks: [
       {
@@ -572,6 +580,10 @@ export const articles: Article[] = [
         ],
       },
       { type: "h2", text: "Why does my computer fan keep running constantly (or spin up for no reason)?" },
+      {
+        type: "p",
+        text: "If your computer fan keeps running for no obvious reason, the processor is getting hot. Most often, a program or a Windows task is working in the background. If Task Manager shows nothing unusual, look for dust, a blocked vent or worn thermal paste instead.",
+      },
       {
         type: "p",
         text: "A fan speeds up for one reason only: the temperature is rising. So the real question isn't the fan, it's what is heating up the processor. There are just two families of causes: a component working too hard (software), or heat that can't escape (physical). Here are the seven situations you'll run into most often.",
@@ -1273,7 +1285,7 @@ export const articles: Article[] = [
       "Mise à jour Windows 11 très longue ou ordinateur lent après l'installation ? Durée normale, comment savoir si elle est bloquée et 9 solutions pas à pas.",
     image: { src: "/images/blog/nyctale-windows-11-lent-fr.jpg", alt: "Windows 11 lent après une mise à jour : que faire ? : dans l'ordre — Laisser allumé et branché ; Choisir « Redémarrer » ; Installer les mises à jour restantes ; Encore lent après quelques jours ?" },
     date: "2026-09-24",
-    updated: "2026-11-10",
+    updated: "2026-12-25",
     readMin: 10,
     blocks: [
       {
@@ -1296,6 +1308,10 @@ export const articles: Article[] = [
         text: "Windows 11 reçoit deux types de mises à jour. Les mises à jour cumulatives, publiées chaque mois (le deuxième mardi), corrigent des failles et des bugs : elles sont rapides à installer et ralentissent rarement l'ordinateur plus de quelques heures. Les mises à jour de fonctionnalités, une fois par an (par exemple 24H2 puis 25H2), réinstallent une grande partie du système : c'est après elles que les lenteurs sont les plus fréquentes et les plus longues. Pour savoir laquelle vous avez reçue, ouvrez Paramètres > Windows Update > Historique des mises à jour.",
       },
       { type: "h2", text: "Pourquoi les mises à jour Windows 11 sont-elles si longues (et quelle durée est normale) ?" },
+      {
+        type: "p",
+        text: "Les mises à jour Windows sont longues parce qu'il faut décompresser des milliers de fichiers, sauvegarder l'ancienne version et tout vérifier. Sur un SSD, comptez 5 à 15 minutes pour une mise à jour mensuelle et 25 à 60 minutes pour une mise à jour annuelle. Sur un disque dur classique, cela peut prendre 1 à 3 heures.",
+      },
       {
         type: "p",
         text: "Une mise à jour de Windows ne se contente pas de télécharger un fichier : elle vérifie les composants existants, décompresse des milliers de petits fichiers, sauvegarde l'ancienne version (pour pouvoir revenir en arrière en cas de pépin), applique les changements au redémarrage, puis réindexe le système. Voici les durées normales selon votre matériel :",
@@ -1374,7 +1390,7 @@ export const articles: Article[] = [
         type: "ul",
         items: [
           "Lancez les mises à jour quand vous n'avez pas besoin de l'ordinateur, par exemple le soir, branché sur secteur.",
-          "Ne l'éteignez jamais pendant l'installation, même si elle semble bloquée : c'est ainsi que les fichiers système s'abîment.",
+          "Ne l'éteignez pas tant que le pourcentage avance ou que le disque travaille : c'est ainsi que les fichiers système s'abîment.",
           "Gardez au moins 20 à 30 Go d'espace libre avant une mise à jour de fonctionnalités.",
           "Windows Update permet de suspendre les mises à jour une semaine à la fois, jusqu'à cinq semaines : pratique avant une période chargée. Ne les bloquez pas plus longtemps, elles corrigent des failles de sécurité.",
         ],
@@ -1402,7 +1418,7 @@ export const articles: Article[] = [
     faq: [
       {
         q: "Pourquoi les mises à jour Windows 11 sont-elles si longues ?",
-        r: "Parce que Windows décompresse des milliers de fichiers, sauvegarde l'ancienne version (Windows.old) et vérifie l'intégrité du système. Sur un SSD, comptez 5 à 15 min pour une mise à jour mensuelle et 30 à 60 min pour une mise à jour annuelle ; sur un disque dur mécanique (HDD), cela peut prendre 1 à 3 heures.",
+        r: "Parce que Windows décompresse des milliers de fichiers, sauvegarde l'ancienne version (Windows.old) et vérifie l'intégrité du système. Sur un SSD, comptez 5 à 15 min pour une mise à jour mensuelle et 25 à 60 min pour une mise à jour annuelle ; sur un disque dur mécanique (HDD), cela peut prendre 1 à 3 heures.",
       },
       {
         q: "Combien de temps Windows reste-t-il lent après une mise à jour ?",
@@ -1727,7 +1743,7 @@ export const articles: Article[] = [
       "Windows 11 update taking forever or PC slow after updating? Normal update duration, how to tell if it's stuck, and 9 step-by-step fixes that work.",
     image: { src: "/images/blog/nyctale-windows-11-lent-en.jpg", alt: "Windows 11 slow after an update: what to do : in this order — Leave it on and plugged in ; Choose “Restart” ; Install the remaining updates ; Still slow after a few days?" },
     date: "2026-09-24",
-    updated: "2026-11-10",
+    updated: "2026-12-25",
     readMin: 10,
     blocks: [
       {
@@ -1750,6 +1766,10 @@ export const articles: Article[] = [
         text: "Windows 11 gets two kinds of updates. Cumulative updates, released every month (on the second Tuesday), fix security holes and bugs: they install quickly and rarely slow the computer for more than a few hours. Feature updates, once a year (for example 24H2 then 25H2), reinstall a large part of the system: slowdowns after them are the most common and the longest. To see which one you received, open Settings > Windows Update > Update history.",
       },
       { type: "h2", text: "Why are Windows 11 updates so slow (and how long do they normally take)?" },
+      {
+        type: "p",
+        text: "Windows 11 updates take so long because Windows has to unpack thousands of files, back up the previous version and check everything. On an SSD, expect 5 to 15 minutes for a monthly update and 25 to 60 minutes for the annual one. On a mechanical hard drive, it can take 1 to 3 hours.",
+      },
       {
         type: "p",
         text: "A Windows 11 update doesn't just download a file: it verifies existing system components, unpacks thousands of small files, backs up the previous version into Windows.old, applies changes during restart, and re-indexes your drive. Normal durations depend on your hardware:",
@@ -1828,7 +1848,7 @@ export const articles: Article[] = [
         type: "ul",
         items: [
           "Run updates when you don't need the computer, for example in the evening, plugged into mains power.",
-          "Never switch it off during installation, even if it seems stuck: that's how system files get damaged.",
+          "Don't switch it off while the percentage is moving or the disk is active: that's how system files get damaged.",
           "Keep at least 20 to 30 GB free before a feature update.",
           "Windows Update lets you pause updates one week at a time, up to five weeks: handy before a busy period. Don't block them longer, they fix security holes.",
         ],

@@ -75,7 +75,7 @@ export const seoEnArticles: Article[] = [
       { type: "h3", text: "4. Damaged system files" },
       {
         type: "p",
-        text: "After a power cut, a forced shutdown or a struggling disk, Windows files can be corrupted. Two commands, run in an administrator command prompt, fix them in most cases: sfc /scannow, then DISM /Online /Cleanup-Image /RestoreHealth.",
+        text: "After a power cut, a forced shutdown or a struggling disk, Windows files can be corrupted. Two commands, run in an administrator command prompt, fix them in most cases: [DISM /Online /Cleanup-Image /RestoreHealth, then sfc /scannow](/blog/sfc-scannow-and-dism-which-order-read-the-results).",
       },
       { type: "h3", text: "5. A disk reaching the end of its life" },
       {
@@ -102,7 +102,7 @@ export const seoEnArticles: Article[] = [
           "Note the stop code, by photographing the screen at the next crash, or find it in Event Viewer (Windows Logs > System, event 1001 or 41).",
           "Think back to the latest change: update, new driver, new program, new device plugged in. Unplug unnecessary devices (USB stick, printer, external drive).",
           "Uninstall the recent update or driver, or use System Restore to go back a few days.",
-          "Run sfc /scannow then DISM /Online /Cleanup-Image /RestoreHealth to repair system files.",
+          "Run DISM /Online /Cleanup-Image /RestoreHealth then sfc /scannow to repair system files.",
           "Test memory with Windows Memory Diagnostic, then check the disk's health.",
           "If the crash prevents booting, use Safe Mode (hold Shift while clicking Restart) to carry out these checks.",
         ],
@@ -157,7 +157,7 @@ export const seoEnArticles: Article[] = [
         r: "Nyctale spots the signs in the Windows log and names the probable cause. When it is software, it guides you through the fix; when it is hardware, it says so, because no software replaces a memory module or a disk.",
       },
     ],
-    liens: ["failing-hard-drive-signs", "slow-computer-no-obvious-reason", "fan-that-never-stops-spinning", "pc-restarts-by-itself", "windows-11-crashes-at-startup", "windows-event-viewer-how-to-read-the-log", "windows-safe-mode-when-to-use-it-and-how-to-enter", "drivers-when-to-update-and-when-to-hold-off"],
+    liens: ["failing-hard-drive-signs", "slow-computer-no-obvious-reason", "fan-that-never-stops-spinning", "pc-restarts-by-itself", "windows-11-crashes-at-startup", "windows-event-viewer-how-to-read-the-log", "windows-safe-mode-when-to-use-it-and-how-to-enter", "drivers-when-to-update-and-when-to-hold-off", "sfc-scannow-and-dism-which-order-read-the-results"],
   },
   {
     slug: "failing-hard-drive-signs",
@@ -918,7 +918,7 @@ export const seoEnArticles: Article[] = [
           "A nearly full disk: Windows needs free space to work; emptying the recycle bin, temporary files and old updates often frees a lot.",
           "Too many startup programs: each one slows down sign-in and takes memory; see [which startup programs to disable](/blog/startup-programs-which-ones-to-disable).",
           "A browser overloaded with tabs and extensions, which can take a large share of memory on its own.",
-          "Damaged system files, which Windows can check and repair by itself with two commands (DISM, then sfc /scannow).",
+          "Damaged system files, which Windows can check and repair by itself with two commands ([DISM, then sfc /scannow](/blog/sfc-scannow-and-dism-which-order-read-the-results)).",
         ],
       },
       {
@@ -1658,7 +1658,7 @@ export const seoEnArticles: Article[] = [
       { type: "h2", text: "When should you stop tinkering and ask for help?" },
       { type: "p", text: "Stop if the PC no longer starts normally or crashes in a loop: see [the blue screen on Windows 11](/blog/windows-11-blue-screen-fix) and [a PC that restarts by itself](/blog/pc-restarts-by-itself). A drive in poor condition can also make update writes fail: check [the signs of a failing hard drive](/blog/failing-hard-drive-signs). Back up before any heavy operation, and remember that [reformatting is not the first resort](/blog/before-reformatting-your-pc-what-a-diagnostic-can-save-you)." },
       { type: "h2", text: "Conclusion: patience, free space, then tools" },
-      { type: "p", text: "In most cases, free disk space, a stable connection and the troubleshooter are enough. When they are not, DISM then sfc fix a good share of damaged files. To know within seconds whether your drive is too full or system files are damaged, [Nyctale's free analysis](/) checks both without changing anything." },
+      { type: "p", text: "In most cases, free disk space, a stable connection and the troubleshooter are enough. When they are not, DISM then sfc fix a good share of damaged files. To understand their answer, see [how to read sfc and DISM results](/blog/sfc-scannow-and-dism-which-order-read-the-results). To know within seconds whether your drive is too full or system files are damaged, [Nyctale's free analysis](/) checks both without changing anything." },
     ],
     faq: [
       { q: "Why is my Windows update stuck?", r: "Common causes are a drive that is too full, an unstable connection, a damaged system file or simply a long installation. Start by waiting, then check free space and read the update history to find the error code." },
@@ -1667,7 +1667,7 @@ export const seoEnArticles: Article[] = [
       { q: "Windows went back to the old version: is that serious?", r: "No, it is the intended behaviour when an update fails. Note the message, free some space, check the system files, then try again." },
       { q: "Does Nyctale detect a failed update?", r: "No: it does not read the Windows Update history. It checks free disk space and, with administrator rights, the state of Windows system files, two common causes of failure." },
     ],
-    liens: ["slow-wifi-on-pc-is-it-the-pc-or-the-router", "windows-11-slow-after-update", "before-reformatting-your-pc-what-a-diagnostic-can-save-you", "failing-hard-drive-signs", "windows-11-blue-screen-fix"]
+    liens: ["slow-wifi-on-pc-is-it-the-pc-or-the-router", "windows-11-slow-after-update", "before-reformatting-your-pc-what-a-diagnostic-can-save-you", "failing-hard-drive-signs", "windows-11-blue-screen-fix", "sfc-scannow-and-dism-which-order-read-the-results"]
   },
   {
     slug: "slow-wifi-on-pc-is-it-the-pc-or-the-router",
@@ -1840,7 +1840,7 @@ export const seoEnArticles: Article[] = [
       { q: "Should I reinstall Windows?", r: "As a last resort, after backing up what can be saved." },
       { q: "Can the problem come from the disk?", r: "Yes, a failing disk causes startup freezes." },
     ],
-    liens: ["windows-11-blue-screen-fix", "pc-restarts-by-itself", "failing-hard-drive-signs", "ssd-lifespan-how-to-read-wear-and-health", "windows-event-viewer-how-to-read-the-log", "windows-safe-mode-when-to-use-it-and-how-to-enter", "drivers-when-to-update-and-when-to-hold-off"]
+    liens: ["windows-11-blue-screen-fix", "pc-restarts-by-itself", "failing-hard-drive-signs", "ssd-lifespan-how-to-read-wear-and-health", "windows-event-viewer-how-to-read-the-log", "windows-safe-mode-when-to-use-it-and-how-to-enter", "drivers-when-to-update-and-when-to-hold-off", "sfc-scannow-and-dism-which-order-read-the-results"]
   },
   {
     slug: "buying-a-used-pc-inspection-checklist",
@@ -2179,7 +2179,7 @@ export const seoEnArticles: Article[] = [
       { q: "Does Safe Mode delete my files?", r: "No, it deletes nothing: it is only another way to start Windows. Still back up your files if the disk or the startup worries you." },
       { q: "My PC stays in Safe Mode at every startup, what do I do?", r: "Open msconfig (Windows + R), Boot tab, clear Safe boot, confirm and restart." },
     ],
-    liens: ["windows-11-crashes-at-startup", "windows-11-blue-screen-fix", "startup-programs-which-ones-to-disable", "windows-event-viewer-how-to-read-the-log", "drivers-when-to-update-and-when-to-hold-off"]
+    liens: ["windows-11-crashes-at-startup", "windows-11-blue-screen-fix", "startup-programs-which-ones-to-disable", "windows-event-viewer-how-to-read-the-log", "drivers-when-to-update-and-when-to-hold-off", "sfc-scannow-and-dism-which-order-read-the-results"]
   },
   {
     slug: "drivers-when-to-update-and-when-to-hold-off",
@@ -2466,5 +2466,82 @@ export const seoEnArticles: Article[] = [
       { q: "Is it normal for my new PC to run hot and loud?", r: "Yes, as long as jobs are running in the background: updates, antivirus, indexing. If the fan is still loud at rest after a night on and plugged in, find out which program is using the processor." },
     ],
     liens: ["before-buying-a-new-pc", "startup-programs-which-ones-to-disable", "antimalware-service-executable-high-cpu", "windows-fast-startup-why-your-pc-never-fully-shuts-down", "buying-a-used-pc-inspection-checklist"],
+  },
+  {
+    slug: "sfc-scannow-and-dism-which-order-read-the-results",
+    lang: "en",
+    traduction: "sfc-scannow-et-dism-quel-ordre-lire-le-resultat",
+    title: "sfc /scannow and DISM: Which Order to Run Them In and How to Read the Results",
+    seoTitle: "sfc /scannow and DISM: Which Order, What Results Mean",
+    excerpt: "DISM first, then sfc. The two commands, what each message on screen means, the one Microsoft's page does not explain, and when to stop trying.",
+    image: { src: "/images/blog/nyctale-sfc-dism-en.jpg", alt: "Five sfc /scannow messages and what to do next: no violations, look elsewhere; files repaired, restart; some not fixed, DISM then sfc; metadata corrupt, DISM then sfc; could not perform, Safe Mode" },
+    date: "2026-12-27",
+    readMin: 7,
+    blocks: [
+      { type: "p", text: "Run DISM first, then sfc. In a Command Prompt opened as administrator, type DISM /Online /Cleanup-Image /RestoreHealth, wait for it to finish, then type sfc /scannow. DISM repairs Windows' store of healthy files; sfc uses that store to replace damaged ones. Then read the last sentence sfc prints: it tells you whether to restart, try again, or look for the fault elsewhere." },
+      { type: "p", text: "Typing two commands is easy; understanding the answer is less so. This article therefore focuses on the messages. To check them, we read the texts contained in both tools on a PC running Windows 11 26H2, along with Microsoft's official pages. We did not run a repair for the occasion, however: this PC did not need one, so we give no measured duration." },
+      { type: "h2", text: "Why run DISM before sfc?" },
+      { type: "p", text: "Because sfc needs a healthy model. Windows keeps a store of its own components on the drive, the “component store”. When sfc finds a damaged system file, it replaces it with a copy from that store. If the store is damaged too, it has nothing correct to put back." },
+      { type: "p", text: "DISM repairs precisely that store, downloading what is missing through Windows Update. Microsoft says so plainly on [its page about sfc](https://support.microsoft.com/en-us/windows/experience/backup-recovery/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files): run DISM before the System File Checker. Many tutorials give the opposite order. If you started with sfc, nothing is broken: run DISM, then sfc a second time." },
+      { type: "h2", text: "How do you run the two commands?" },
+      { type: "ol", items: [
+        "Save your work, and plug the PC in if it is a laptop. Stay connected to the internet: DISM needs it.",
+        "Type cmd in Windows search, right-click Command Prompt, then choose Run as administrator.",
+        "Type DISM /Online /Cleanup-Image /RestoreHealth and press Enter. Keep the space before each slash.",
+        "Wait for the closing message. The percentage can stay still for a long time: that does not necessarily mean it is stuck.",
+        "Type sfc /scannow and press Enter. Do not close the window before it reaches 100%.",
+        "Read the last sentence, write it down or take a photo, then restart the PC.",
+      ] },
+      { type: "p", text: "Allow 10 to 20 minutes for the whole thing; that is the order of magnitude Nyctale gives, and more on a slow PC or a mechanical drive. Without administrator rights nothing starts: sfc replies that you must be an administrator, and DISM shows error 740." },
+      { type: "h2", text: "What does the sfc /scannow message mean?" },
+      { type: "p", text: "Microsoft's page explains four messages. In the program installed on our PC, we counted about a dozen. Here are the ones you are most likely to meet, in the program's own words:" },
+      { type: "ul", items: [
+        "“did not find any integrity violations”: the protected system files are in order. If the PC still has a problem, the cause is elsewhere, and running sfc again will not change that.",
+        "“found corrupt files and successfully repaired them”: it is fixed. Restart, then watch for a few days to see whether the symptoms are gone.",
+        "“found corrupt files but was unable to fix some of them”: run DISM if you have not done so yet, restart, then run sfc again.",
+        "“could not perform the requested operation”: Microsoft advises running the scan again in [Safe Mode](/blog/windows-safe-mode-when-to-use-it-and-how-to-enter).",
+      ] },
+      { type: "p", text: "A fifth message deserves attention, because it starts like good news and is not. The program says it found no violations “but cannot guarantee the integrity of the system because component metadata is corrupt”. In plain words: the store used as a reference is damaged, so the check is not worth much. The message itself asks you to run DISM with /RestoreHealth, then try again. It does not appear on the Microsoft page as we read it on 27 December 2026." },
+      { type: "p", text: "The other messages are mostly about waiting. A repair is pending, or changes will take effect after the next reboot: restart. Another servicing operation is running: often an update, so let it finish. The maximum number of files has been repaired: run sfc again, after a restart if the message asks for one." },
+      { type: "h2", text: "And how do you read DISM's answer?" },
+      { type: "p", text: "DISM has three similar options. According to [Microsoft's documentation](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image), /ScanHealth looks for damage and takes several minutes, /CheckHealth reports whether any damage has been detected, and /RestoreHealth repairs. For troubleshooting, the last one is enough. Here is what the tool may answer:" },
+      { type: "ul", items: [
+        "“No component store corruption detected”: the store is healthy, move on to sfc.",
+        "“The restore operation completed successfully”: move on to sfc.",
+        "“The component store is repairable”: this is the answer to a simple check. Run /RestoreHealth.",
+        "“The source files could not be found”, often with code 0x800f081f: DISM found no healthy files to fetch. Check the connection and Windows Update, restart, try again.",
+        "“The component store cannot be repaired”: there is no point insisting, go to the section on reinstalling.",
+      ] },
+      { type: "p", text: "If the source files still cannot be found, you can point DISM to another source with the /Source option, for example a Windows installation image. It must match your version and edition. This is a technician's job; on a personal PC, a reinstall that keeps your files is usually simpler." },
+      { type: "h2", text: "Where are the damaged files listed?" },
+      { type: "p", text: "sfc writes its details to C:\\Windows\\Logs\\CBS\\CBS.log, among thousands of other lines. Microsoft suggests keeping only its own, marked [SR], in a file placed on the desktop:" },
+      { type: "ul", items: [
+        "findstr /c:\"[SR]\" %windir%\\Logs\\CBS\\CBS.log >\"%userprofile%\\Desktop\\sfcdetails.txt\"",
+      ] },
+      { type: "p", text: "Type it in Command Prompt, not in PowerShell, which does not understand %windir%. If OneDrive syncs your desktop, the folder may be somewhere else: replace Desktop with Downloads. In the resulting file, look for “Cannot repair member file”: the name that follows is the file sfc could not repair." },
+      { type: "p", text: "Do it straight away. Microsoft writes that this file holds the details of every sfc run, but Windows archives its log as time goes by. On our PC, sfc had repaired files in August. On 27 December, the current log ran to more than 46,000 lines, went back only to 23 December, and no longer held a single [SR] line. A few days of maintenance can therefore be enough to remove the visible trace." },
+      { type: "p", text: "Microsoft also describes replacing a file by hand, which means changing its owner and permissions. We advise against it without experience: the wrong version of a file can stop Windows from starting." },
+      { type: "h2", text: "What if both sfc and DISM fail?" },
+      { type: "ol", items: [
+        "Back up your personal files, before trying anything else.",
+        "Check the drive. Files that get damaged again after each repair point to hardware: see [the signs of a failing drive](/blog/failing-hard-drive-signs). Faulty memory can have the same effect.",
+        "Reinstall Windows over itself. In Settings, System, Recovery, Windows 11 offers to reinstall the current version through Windows Update. According to [Microsoft](https://support.microsoft.com/en-us/windows/recovery-options-in-windows-31ce2444-7de3-818c-d626-e3b5a3024da5), your files, apps and settings are kept.",
+        "Only then consider a full reset, after reading [what a diagnostic can save you before reformatting](/blog/before-reformatting-your-pc-what-a-diagnostic-can-save-you).",
+      ] },
+      { type: "h2", text: "When are these commands useless?" },
+      { type: "p", text: "They repair Windows' own files, and nothing else. They do not fix a badly installed program, a faulty driver, a worn drive or too little memory, and they do not replace an antivirus. They make sense when Windows itself misbehaves: a settings window that no longer opens, [updates that keep failing](/blog/windows-updates-stuck-or-failing), some [blue screens](/blog/windows-11-blue-screen-fix), or the aftermath of a power cut. Running them every month “for maintenance” brings nothing: they are repair tools. If the PC is simply slow, start with [the causes of a slow PC](/blog/slow-computer-no-obvious-reason)." },
+      { type: "h2", text: "What does Nyctale see of this problem?" },
+      { type: "p", text: "Only part of it. Without administrator rights, it looks for “Cannot repair member file” in the last 4,000 lines of the log, so an old failure escapes it. With those rights, it also reads the state of the store as Windows last recorded it, without starting a full scan. If it finds nothing, it does not conclude that all is well. If it finds repairable damage and has the rights, it can start the repair once you agree, in the same order: DISM, then sfc. [The free analysis](/) also looks at the drive, memory and crashes, which often explain a slow PC better." },
+      { type: "h2", text: "Conclusion: one sentence to read, then one decision" },
+      { type: "p", text: "DISM, then sfc, then a restart. If sfc finds nothing, look elsewhere. If it repaired something, keep watch. If it still fails after a successful DISM, stop repeating the same commands: back up, check the drive and reinstall Windows while keeping your files." },
+    ],
+    faq: [
+      { q: "Should I run sfc or DISM first?", r: "DISM first, as Microsoft recommends: it repairs the store of healthy files that sfc then uses. If you started with sfc, run DISM, then sfc a second time." },
+      { q: "Does sfc /scannow delete personal files?", r: "No. It checks Windows' protected system files and replaces damaged ones. It does not touch your documents or photos. A backup is still wise if the PC shows other signs of failure." },
+      { q: "Can I stop sfc or DISM halfway?", r: "Better not. Microsoft asks you not to close the window until the sfc check reaches 100%. A percentage that stays still for several minutes does not prove it is stuck." },
+      { q: "Does DISM need the internet?", r: "Yes, in the usual case: it fetches healthy files through Windows Update. Without a connection, you must give it another source with the /Source option, for example an installation image of the same Windows version. sfc works with the copies already on the PC." },
+      { q: "sfc finds nothing but my PC still misbehaves: what now?", r: "System files are probably not to blame. Look at the state of the drive, memory, drivers, temperature and startup programs rather than running the command again." },
+    ],
+    liens: ["windows-updates-stuck-or-failing", "windows-safe-mode-when-to-use-it-and-how-to-enter", "windows-11-blue-screen-fix", "failing-hard-drive-signs", "before-reformatting-your-pc-what-a-diagnostic-can-save-you"],
   },
 ];

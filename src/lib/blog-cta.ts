@@ -138,6 +138,11 @@ export const CTA_ARTICLES: Record<string, CtaArticle> = {
     texte:
       "En 19 secondes, Nyctale regarde la mémoire, le disque, les programmes au démarrage et les applications qui s'emballent. Il ne juge pas la solidité d'un PC tout neuf : son journal est encore presque vide.",
   },
+  "sfc-scannow-et-dism-quel-ordre-lire-le-resultat": {
+    titre: "sfc ne trouve rien et le PC rame toujours ?",
+    texte:
+      "En 19 secondes, Nyctale regarde ce que sfc ne vérifie pas : le disque, la mémoire, les arrêts brutaux et les programmes au démarrage. Il ne remplace pas DISM ni sfc.",
+  },
   // --- EN ---
   "fan-that-never-stops-spinning": {
     titre: "Dust or a program running in the background?",
@@ -263,5 +268,10 @@ export const CTA_ARTICLES: Record<string, CtaArticle> = {
     titre: "Is your new PC still slow after a night plugged in?",
     texte:
       "In 19 seconds Nyctale checks memory, the drive, startup programs and applications running wild. It cannot judge how sturdy a brand-new PC is: its log is still almost empty.",
+  },
+  "sfc-scannow-and-dism-which-order-read-the-results": {
+    titre: "sfc finds nothing and the PC is still slow?",
+    texte:
+      "In 19 seconds Nyctale checks what sfc does not: the drive, memory, abrupt shutdowns and startup programs. It does not replace DISM or sfc.",
   },
 };

@@ -77,7 +77,7 @@ export const seoFrArticles: Article[] = [
       { type: "h3", text: "KERNEL_SECURITY_CHECK_FAILURE (0x139)" },
       {
         type: "p",
-        text: "Windows a détecté une donnée système corrompue. Cela vient d'un pilote défectueux, de fichiers système abîmés, parfois de la mémoire ou d'un logiciel de sécurité tiers. Premier geste : sfc /scannow et DISM, puis test mémoire si le code revient.",
+        text: "Windows a détecté une donnée système corrompue. Cela vient d'un pilote défectueux, de fichiers système abîmés, parfois de la mémoire ou d'un logiciel de sécurité tiers. Premier geste : [DISM, puis sfc /scannow](/blog/sfc-scannow-et-dism-quel-ordre-lire-le-resultat), puis test mémoire si le code revient.",
       },
       { type: "h3", text: "CRITICAL_PROCESS_DIED (0xEF), INACCESSIBLE_BOOT_DEVICE (0x7B) et NTFS_FILE_SYSTEM (0x24)" },
       {
@@ -110,7 +110,7 @@ export const seoFrArticles: Article[] = [
         items: [
           "Repensez au dernier changement (mise à jour, pilote, logiciel, périphérique) et annulez-le : désinstallation de la mise à jour, pilote précédent, ou Restauration du système.",
           "Débranchez les périphériques inutiles (clé USB, imprimante, disque externe) et regardez si le plantage disparaît.",
-          "Lancez sfc /scannow puis DISM /Online /Cleanup-Image /RestoreHealth dans une invite de commandes en administrateur.",
+          "Lancez DISM /Online /Cleanup-Image /RestoreHealth puis sfc /scannow dans une invite de commandes en administrateur.",
           "Testez la mémoire (mdsched), puis l'état du disque. Notre guide sur les [signes d'un disque dur qui va lâcher](/blog/disque-dur-va-lacher-signes) explique le test SMART.",
           "Si le plantage empêche de démarrer, passez par le mode sans échec (maintenez Maj en cliquant sur Redémarrer), ou voyez [Windows 11 ne démarre plus](/blog/windows-11-plante-au-demarrage).",
           "Méfiez-vous des programmes qui promettent de mettre à jour tous vos pilotes en un clic : ils installent régulièrement le mauvais et créent des écrans bleus au lieu d'en réparer.",
@@ -166,7 +166,7 @@ export const seoFrArticles: Article[] = [
         r: "Nyctale repère les signes dans le journal de Windows et nomme la cause probable. Quand elle est logicielle, il vous guide pour la corriger ; quand elle est matérielle, il vous le dit, car aucun logiciel ne remplace une barrette ou un disque.",
       },
     ],
-    liens: ["disque-dur-va-lacher-signes", "pc-qui-rame-sans-raison", "ventilateur-qui-ne-sarrete-plus", "pc-qui-redemarre-tout-seul", "windows-11-plante-au-demarrage", "observateur-d-evenements-windows-lire-le-journal", "mode-sans-echec-windows-quand-l-utiliser-et-comment-y-entrer", "pilotes-quand-les-mettre-a-jour-quand-s-abstenir"],
+    liens: ["disque-dur-va-lacher-signes", "pc-qui-rame-sans-raison", "ventilateur-qui-ne-sarrete-plus", "pc-qui-redemarre-tout-seul", "windows-11-plante-au-demarrage", "observateur-d-evenements-windows-lire-le-journal", "mode-sans-echec-windows-quand-l-utiliser-et-comment-y-entrer", "pilotes-quand-les-mettre-a-jour-quand-s-abstenir", "sfc-scannow-et-dism-quel-ordre-lire-le-resultat"],
   },
   {
     slug: "disque-dur-va-lacher-signes",
@@ -927,7 +927,7 @@ export const seoFrArticles: Article[] = [
           "Un disque presque plein : Windows a besoin de place libre pour travailler ; vider la corbeille, les fichiers temporaires et les anciennes mises à jour en rend souvent beaucoup.",
           "Trop de programmes au démarrage : chacun ralentit l'ouverture de session et occupe de la mémoire ; voyez [quels programmes de démarrage désactiver](/blog/programmes-au-demarrage-lesquels-desactiver).",
           "Un navigateur surchargé d'onglets et d'extensions, qui peut à lui seul occuper une grande part de la mémoire.",
-          "Des fichiers système abîmés, que Windows sait vérifier et réparer lui-même avec deux commandes (DISM puis sfc /scannow).",
+          "Des fichiers système abîmés, que Windows sait vérifier et réparer lui-même avec deux commandes ([DISM puis sfc /scannow](/blog/sfc-scannow-et-dism-quel-ordre-lire-le-resultat)).",
         ],
       },
       {
@@ -1677,7 +1677,7 @@ export const seoFrArticles: Article[] = [
         "DISM /Online /Cleanup-Image /RestoreHealth : répare la réserve de pièces de rechange de Windows",
         "sfc /scannow : vérifie les fichiers système et remplace ceux qui sont endommagés à partir de cette réserve",
       ] },
-      { type: "p", text: "Comptez 10 à 20 minutes pendant lesquelles l'ordinateur travaille seul, puis redémarrez. C'est l'ordre que Nyctale propose lui aussi : réparer d'abord la réserve, ensuite les fichiers. Sans administrateur, ces commandes ne peuvent pas réparer." },
+      { type: "p", text: "Comptez 10 à 20 minutes pendant lesquelles l'ordinateur travaille seul, puis redémarrez. C'est l'ordre que Nyctale propose lui aussi : réparer d'abord la réserve, ensuite les fichiers. Sans administrateur, ces commandes ne peuvent pas réparer. Pour comprendre leur réponse, voyez [comment lire le résultat de sfc et DISM](/blog/sfc-scannow-et-dism-quel-ordre-lire-le-resultat)." },
       { type: "p", text: "Nyctale contrôle ce point en lecture seule, sans rien réparer par lui-même : avec les droits d'administrateur, il relit l'état de l'image Windows déjà constaté par Windows et cherche dans le journal de maintenance la trace de fichiers qu'il n'a pas su réparer. Il ne parle que sur preuve : il n'affirme jamais que tout va bien, car cette lecture peut ne rien voir. S'il trouve un problème que Windows sait réparer seul, il peut lancer la réparation avec votre confirmation. Si Windows ne sait pas remplacer ses fichiers, la réparation dépasse quelques clics : il conseille alors un réparateur ou une réinstallation de Windows en conservant vos fichiers, après sauvegarde. En revanche, Nyctale ne lit ni l'historique de Windows Update ni les codes d'erreur : il ne vous dira pas quelle mise à jour a échoué." },
       { type: "h2", text: "Que faire si Windows revient en arrière ?" },
       { type: "p", text: "Windows annule parfois une mise à jour qui échoue : le PC redémarre sur la version précédente. Ce n'est pas grave en soi, c'est même le comportement prévu pour ne pas vous laisser avec un système à moitié installé. Notez le message affiché, consultez l'historique des mises à jour, libérez de l'espace, vérifiez les fichiers système avec DISM et sfc, puis réessayez." },
@@ -1694,7 +1694,7 @@ export const seoFrArticles: Article[] = [
       { q: "Windows est revenu à l'ancienne version : est-ce grave ?", r: "Non, c'est le comportement prévu quand une mise à jour échoue. Notez le message, libérez de l'espace, vérifiez les fichiers système, puis réessayez." },
       { q: "Nyctale détecte-t-il une mise à jour qui a échoué ?", r: "Non : il ne lit pas l'historique de Windows Update. Il contrôle l'espace libre du disque et, avec les droits d'administrateur, l'état des fichiers système de Windows, deux causes fréquentes d'échec." },
     ],
-    liens: ["wifi-lent-sur-pc-est-ce-le-pc-ou-la-box", "windows-11-lent-apres-mise-a-jour", "avant-de-formater-son-pc-ce-qu-une-analyse-peut-eviter", "disque-dur-va-lacher-signes", "ecran-bleu-windows-11"]
+    liens: ["wifi-lent-sur-pc-est-ce-le-pc-ou-la-box", "windows-11-lent-apres-mise-a-jour", "avant-de-formater-son-pc-ce-qu-une-analyse-peut-eviter", "disque-dur-va-lacher-signes", "ecran-bleu-windows-11", "sfc-scannow-et-dism-quel-ordre-lire-le-resultat"]
   },
   {
     slug: "wifi-lent-sur-pc-est-ce-le-pc-ou-la-box",
@@ -1866,7 +1866,7 @@ export const seoFrArticles: Article[] = [
       { q: "Dois-je réinstaller Windows ?", r: "En dernier recours, après avoir sauvegardé ce qui peut l'être." },
       { q: "Le problème peut-il venir du disque ?", r: "Oui, un disque défaillant provoque des blocages au démarrage." },
     ],
-    liens: ["ecran-bleu-windows-11", "pc-qui-redemarre-tout-seul", "disque-dur-va-lacher-signes", "duree-de-vie-d-un-ssd-lire-l-usure-et-la-sante", "observateur-d-evenements-windows-lire-le-journal", "mode-sans-echec-windows-quand-l-utiliser-et-comment-y-entrer", "pilotes-quand-les-mettre-a-jour-quand-s-abstenir"]
+    liens: ["ecran-bleu-windows-11", "pc-qui-redemarre-tout-seul", "disque-dur-va-lacher-signes", "duree-de-vie-d-un-ssd-lire-l-usure-et-la-sante", "observateur-d-evenements-windows-lire-le-journal", "mode-sans-echec-windows-quand-l-utiliser-et-comment-y-entrer", "pilotes-quand-les-mettre-a-jour-quand-s-abstenir", "sfc-scannow-et-dism-quel-ordre-lire-le-resultat"]
   },
   {
     slug: "acheter-un-pc-d-occasion-checklist-de-controle",
@@ -2205,7 +2205,7 @@ export const seoFrArticles: Article[] = [
       { q: "Le mode sans échec efface-t-il mes fichiers ?", r: "Non, il ne supprime rien : c'est seulement une autre façon de démarrer Windows. Sauvegardez quand même vos fichiers si le disque ou le démarrage vous inquiète." },
       { q: "Mon PC reste en mode sans échec à chaque démarrage, que faire ?", r: "Ouvrez msconfig (Windows + R), onglet Démarrer, décochez « Démarrage sécurisé », validez et redémarrez." },
     ],
-    liens: ["windows-11-plante-au-demarrage", "ecran-bleu-windows-11", "programmes-au-demarrage-lesquels-desactiver", "observateur-d-evenements-windows-lire-le-journal", "pilotes-quand-les-mettre-a-jour-quand-s-abstenir"]
+    liens: ["windows-11-plante-au-demarrage", "ecran-bleu-windows-11", "programmes-au-demarrage-lesquels-desactiver", "observateur-d-evenements-windows-lire-le-journal", "pilotes-quand-les-mettre-a-jour-quand-s-abstenir", "sfc-scannow-et-dism-quel-ordre-lire-le-resultat"]
   },
   {
     slug: "pilotes-quand-les-mettre-a-jour-quand-s-abstenir",
@@ -2492,5 +2492,82 @@ export const seoFrArticles: Article[] = [
       { q: "Est-ce normal que mon PC neuf chauffe et ventile ?", r: "Oui, tant que des travaux tournent en arrière-plan : mises à jour, antivirus, indexation. Si le ventilateur souffle encore fort au repos après une nuit allumé et branché, cherchez quel programme occupe le processeur." },
     ],
     liens: ["avant-dacheter-un-pc-neuf", "programmes-au-demarrage-lesquels-desactiver", "antimalware-service-executable-processeur-100", "demarrage-rapide-windows-pc-qui-ne-s-eteint-pas-vraiment", "acheter-un-pc-d-occasion-checklist-de-controle"],
+  },
+  {
+    slug: "sfc-scannow-et-dism-quel-ordre-lire-le-resultat",
+    lang: "fr",
+    traduction: "sfc-scannow-and-dism-which-order-read-the-results",
+    title: "sfc /scannow et DISM : dans quel ordre les lancer et comment lire le résultat",
+    seoTitle: "sfc /scannow et DISM : quel ordre, quel résultat ?",
+    excerpt: "DISM d'abord, sfc ensuite. Les deux commandes, ce que signifie chaque message affiché, le message que la page de Microsoft n'explique pas, et quand s'arrêter.",
+    image: { src: "/images/blog/nyctale-sfc-dism-fr.jpg", alt: "Cinq messages de sfc /scannow et la suite à donner : aucune violation, chercher ailleurs ; fichiers réparés, redémarrer ; certains non réparés, DISM puis sfc ; métadonnées endommagées, DISM puis sfc ; opération impossible, mode sans échec" },
+    date: "2026-12-27",
+    readMin: 8,
+    blocks: [
+      { type: "p", text: "Lancez DISM d'abord, sfc ensuite. Dans une invite de commandes ouverte en administrateur, tapez DISM /Online /Cleanup-Image /RestoreHealth, attendez la fin, puis tapez sfc /scannow. DISM répare la réserve de fichiers sains de Windows ; sfc s'en sert pour remplacer les fichiers abîmés. Lisez ensuite la dernière phrase affichée par sfc : c'est elle qui dit s'il faut redémarrer, recommencer, ou chercher la panne ailleurs." },
+      { type: "p", text: "Taper deux commandes est facile ; comprendre la réponse l'est moins. Cet article s'attarde donc sur les messages. Pour les vérifier, nous avons lu les textes contenus dans les deux outils sur un PC sous Windows 11 26H2, et les pages officielles de Microsoft. En revanche, nous n'avons pas lancé de réparation pour l'occasion : ce PC n'en avait pas besoin, et nous ne donnons donc aucune durée mesurée." },
+      { type: "h2", text: "Pourquoi lancer DISM avant sfc ?" },
+      { type: "p", text: "Parce que sfc a besoin d'un modèle sain. Windows garde sur le disque une réserve de ses propres composants, le « magasin de composants ». Quand sfc trouve un fichier système abîmé, il le remplace par une copie issue de cette réserve. Si la réserve est abîmée elle aussi, il n'a rien de correct à remettre en place." },
+      { type: "p", text: "DISM répare justement cette réserve, en téléchargeant ce qui manque par Windows Update. Microsoft l'écrit clairement sur [sa page consacrée à sfc](https://support.microsoft.com/fr-fr/windows/experience/backup-recovery/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files) : il faut exécuter DISM avant le vérificateur de fichiers système. De nombreux tutoriels donnent l'ordre inverse. Si vous avez commencé par sfc, rien n'est cassé : lancez DISM, puis sfc une seconde fois." },
+      { type: "h2", text: "Comment lancer les deux commandes ?" },
+      { type: "ol", items: [
+        "Enregistrez votre travail, et branchez le PC sur secteur si c'est un portable. Restez connecté à Internet : DISM en a besoin.",
+        "Tapez cmd dans la recherche de Windows, faites un clic droit sur Invite de commandes, puis Exécuter en tant qu'administrateur.",
+        "Tapez DISM /Online /Cleanup-Image /RestoreHealth et validez. Respectez les espaces avant chaque barre oblique.",
+        "Attendez le message de fin. Le pourcentage peut rester longtemps immobile : ce n'est pas forcément un blocage.",
+        "Tapez sfc /scannow et validez. Ne fermez pas la fenêtre avant les 100 %.",
+        "Lisez la dernière phrase, notez-la ou photographiez-la, puis redémarrez le PC.",
+      ] },
+      { type: "p", text: "Prévoyez 10 à 20 minutes pour l'ensemble ; c'est l'ordre de grandeur que Nyctale annonce, davantage sur un PC lent ou un disque mécanique. Sans droits d'administrateur, rien ne démarre : sfc répond qu'il faut être administrateur, et DISM affiche l'erreur 740." },
+      { type: "h2", text: "Que signifie le message de sfc /scannow ?" },
+      { type: "p", text: "La page de Microsoft explique quatre messages. Dans le programme installé sur notre PC, nous en avons compté une douzaine. Voici ceux que vous avez le plus de chances de rencontrer, avec les mots du programme :" },
+      { type: "ul", items: [
+        "« n'a trouvé aucune violation d'intégrité » : les fichiers système protégés sont en ordre. Si le PC a toujours un problème, la cause est ailleurs, et relancer sfc n'y changera rien.",
+        "« a détecté des fichiers corrompus et les a réparés » : c'est réglé. Redémarrez, puis voyez pendant quelques jours si les symptômes ont disparu.",
+        "« a détecté des fichiers corrompus, mais n'a pas pu réparer certains d'entre eux » : lancez DISM si ce n'est pas déjà fait, redémarrez, puis relancez sfc.",
+        "« n'a pas réussi à effectuer l'opération demandée » : Microsoft conseille de relancer l'analyse en [mode sans échec](/blog/mode-sans-echec-windows-quand-l-utiliser-et-comment-y-entrer).",
+      ] },
+      { type: "p", text: "Un cinquième message mérite l'attention, car il commence comme une bonne nouvelle et n'en est pas une. Le programme dit ne pas avoir détecté de violations, « mais ne peut pas garantir l'intégrité du système, car les métadonnées des composants sont endommagées ». En clair : la réserve qui sert de référence est abîmée, donc la vérification ne vaut pas grand-chose. Le message demande lui-même de lancer DISM avec /RestoreHealth, puis de réessayer. Il ne figure pas sur la page de Microsoft que nous avons consultée le 27 décembre 2026." },
+      { type: "p", text: "Les autres messages parlent surtout d'attente. Une réparation est en suspens, ou les changements prendront effet au prochain démarrage : redémarrez. Une autre opération de maintenance est en cours : souvent une mise à jour, laissez-la finir. Le nombre maximal de fichiers a été réparé : relancez sfc, après un redémarrage si le message le demande." },
+      { type: "h2", text: "Et comment lire la réponse de DISM ?" },
+      { type: "p", text: "DISM a trois options voisines. D'après [la documentation de Microsoft](https://learn.microsoft.com/fr-fr/windows-hardware/manufacture/desktop/repair-a-windows-image), /ScanHealth cherche des dégâts et prend plusieurs minutes, /CheckHealth indique si un dégât a été détecté, et /RestoreHealth répare. Pour un dépannage, la dernière suffit. Voici ce que l'outil peut répondre :" },
+      { type: "ul", items: [
+        "« Aucun endommagement du magasin de composants n'a été détecté » : la réserve est saine, passez à sfc.",
+        "« La restauration a été effectuée » : passez à sfc.",
+        "« Le magasin de composants est réparable » : c'est la réponse d'un simple contrôle. Lancez /RestoreHealth.",
+        "« Les fichiers sources sont introuvables », souvent avec le code 0x800f081f : DISM n'a pas trouvé de fichiers sains à récupérer. Vérifiez la connexion et Windows Update, redémarrez, réessayez.",
+        "« Le magasin de composants est irréparable » : inutile d'insister, passez à la section sur la réinstallation.",
+      ] },
+      { type: "p", text: "Si les fichiers sources restent introuvables, on peut indiquer à DISM une autre source avec l'option /Source, par exemple une image d'installation de Windows. Elle doit correspondre à votre version et à votre édition. C'est une manipulation de technicien ; pour un PC personnel, la réinstallation qui conserve les fichiers est en général plus simple." },
+      { type: "h2", text: "Où trouver le détail des fichiers abîmés ?" },
+      { type: "p", text: "sfc écrit son détail dans C:\\Windows\\Logs\\CBS\\CBS.log, au milieu de milliers d'autres lignes. Microsoft propose de ne garder que les siennes, marquées [SR], dans un fichier placé sur le Bureau :" },
+      { type: "ul", items: [
+        "findstr /c:\"[SR]\" %windir%\\Logs\\CBS\\CBS.log >\"%userprofile%\\Desktop\\sfcdetails.txt\"",
+      ] },
+      { type: "p", text: "Tapez-la dans l'invite de commandes, pas dans PowerShell, qui ne comprend pas %windir%. Si votre Bureau est synchronisé par OneDrive, le dossier peut se trouver ailleurs : remplacez alors Desktop par Downloads. Dans le fichier obtenu, cherchez « Cannot repair member file » : le nom qui suit est celui du fichier que sfc n'a pas su réparer." },
+      { type: "p", text: "Faites-le tout de suite. Microsoft écrit que ce fichier contient le détail de chaque passage de sfc, mais Windows archive son journal au fil du temps. Sur notre PC, sfc avait réparé des fichiers en août. Le 27 décembre, le journal en cours dépassait 46 000 lignes, ne remontait qu'au 23 décembre, et ne contenait plus une seule ligne [SR]. Quelques jours de maintenance peuvent donc suffire à effacer la trace visible." },
+      { type: "p", text: "Microsoft décrit aussi le remplacement d'un fichier à la main, avec changement de propriétaire et de droits. Nous le déconseillons sans expérience : une mauvaise version du fichier peut empêcher Windows de démarrer." },
+      { type: "h2", text: "Que faire si sfc et DISM échouent tous les deux ?" },
+      { type: "ol", items: [
+        "Sauvegardez vos fichiers personnels, avant toute autre tentative.",
+        "Vérifiez le disque. Des fichiers qui s'abîment de nouveau après chaque réparation font penser au matériel : voyez [les signes d'un disque qui va lâcher](/blog/disque-dur-va-lacher-signes). Une mémoire défectueuse peut produire le même effet.",
+        "Réinstallez Windows par-dessus lui-même. Dans Paramètres, Système, Récupération, Windows 11 propose de réinstaller la version actuelle par Windows Update. Selon [Microsoft](https://support.microsoft.com/fr-fr/windows/recovery-options-in-windows-31ce2444-7de3-818c-d626-e3b5a3024da5), vos fichiers, vos applications et vos réglages sont conservés.",
+        "Ne passez à la réinitialisation complète qu'ensuite, après avoir lu [ce qu'une analyse peut éviter avant de formater](/blog/avant-de-formater-son-pc-ce-qu-une-analyse-peut-eviter).",
+      ] },
+      { type: "h2", text: "Quand ces commandes ne servent-elles à rien ?" },
+      { type: "p", text: "Elles réparent les fichiers de Windows, et rien d'autre. Elles ne corrigent ni un programme mal installé, ni un pilote défectueux, ni un disque usé, ni une mémoire trop petite, et ne remplacent pas un antivirus. Elles se justifient quand Windows lui-même se comporte mal : une fenêtre de réglages qui ne s'ouvre plus, [des mises à jour qui échouent en boucle](/blog/mises-a-jour-windows-qui-bloquent-ou-echouent), certains [écrans bleus](/blog/ecran-bleu-windows-11), ou la suite d'une coupure de courant. Les lancer chaque mois « pour l'entretien » n'apporte rien : ce sont des outils de réparation. Pour un PC simplement lent, commencez par [les causes d'un PC qui rame](/blog/pc-qui-rame-sans-raison)." },
+      { type: "h2", text: "Que voit Nyctale de ce problème ?" },
+      { type: "p", text: "Une partie seulement. Sans droits d'administrateur, il cherche « Cannot repair member file » dans les 4 000 dernières lignes du journal : un échec ancien lui échappe donc. Avec ces droits, il relit en plus l'état de la réserve déjà constaté par Windows, sans lancer d'analyse complète. S'il ne trouve rien, il ne conclut pas que tout va bien. S'il trouve un dégât réparable et qu'il a les droits, il peut lancer la réparation après votre accord, dans le même ordre : DISM, puis sfc. [L'analyse gratuite](/) regarde aussi le disque, la mémoire et les plantages, qui expliquent souvent mieux un PC lent." },
+      { type: "h2", text: "Conclusion : une phrase à lire, puis une décision" },
+      { type: "p", text: "DISM, puis sfc, puis un redémarrage. Si sfc ne trouve rien, cherchez ailleurs. S'il a réparé, surveillez. S'il échoue encore après un DISM réussi, arrêtez de relancer les mêmes commandes : sauvegardez, contrôlez le disque et réinstallez Windows en gardant vos fichiers." },
+    ],
+    faq: [
+      { q: "Faut-il lancer sfc ou DISM en premier ?", r: "DISM en premier, comme le recommande Microsoft : il répare la réserve de fichiers sains dont sfc se sert ensuite. Si vous avez commencé par sfc, lancez DISM, puis sfc une seconde fois." },
+      { q: "sfc /scannow efface-t-il des fichiers personnels ?", r: "Non. Il vérifie les fichiers système protégés de Windows et remplace ceux qui sont abîmés. Il ne touche ni à vos documents, ni à vos photos. Une sauvegarde reste prudente si le PC montre d'autres signes de panne." },
+      { q: "Peut-on arrêter sfc ou DISM en cours de route ?", r: "Mieux vaut l'éviter. Microsoft demande de ne pas fermer la fenêtre avant que la vérification de sfc atteigne 100 %. Un pourcentage immobile pendant plusieurs minutes ne prouve pas un blocage." },
+      { q: "DISM a-t-il besoin d'Internet ?", r: "Oui, dans le cas courant : il récupère les fichiers sains par Windows Update. Sans connexion, il faut lui indiquer une autre source avec l'option /Source, par exemple une image d'installation de la même version de Windows. sfc, lui, travaille avec les copies déjà présentes sur le PC." },
+      { q: "sfc ne trouve rien, mais mon PC bugue toujours : que faire ?", r: "Les fichiers système ne sont probablement pas en cause. Regardez l'état du disque, la mémoire, les pilotes, la température et les programmes au démarrage plutôt que de relancer la commande." },
+    ],
+    liens: ["mises-a-jour-windows-qui-bloquent-ou-echouent", "mode-sans-echec-windows-quand-l-utiliser-et-comment-y-entrer", "ecran-bleu-windows-11", "disque-dur-va-lacher-signes", "avant-de-formater-son-pc-ce-qu-une-analyse-peut-eviter"],
   },
 ];

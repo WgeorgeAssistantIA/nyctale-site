@@ -211,7 +211,7 @@ export const articles: Article[] = [
         r: "Oui, c'est souvent la meilleure amélioration possible sur un PC de plus de cinq ans : démarrage et ouverture des programmes plusieurs fois plus rapides, pour environ 40 à 70 € de pièce.",
       },
     ],
-    liens: ["meilleurs-logiciels-gratuits-diagnostic-pc", "pc-lent-au-demarrage", "programmes-au-demarrage-lesquels-desactiver", "disque-a-100-pourcent-windows", "windows-11-lent-apres-mise-a-jour", "avant-dacheter-un-pc-neuf", "disque-dur-va-lacher-signes", "ecran-bleu-windows-11", "memoire-ram-saturee-comment-la-lire", "avant-de-formater-son-pc-ce-qu-une-analyse-peut-eviter", "antimalware-service-executable-processeur-100"],
+    liens: ["meilleurs-logiciels-gratuits-diagnostic-pc", "pc-lent-au-demarrage", "programmes-au-demarrage-lesquels-desactiver", "disque-a-100-pourcent-windows", "windows-11-lent-apres-mise-a-jour", "avant-dacheter-un-pc-neuf", "disque-dur-va-lacher-signes", "ecran-bleu-windows-11", "memoire-ram-saturee-comment-la-lire", "avant-de-formater-son-pc-ce-qu-une-analyse-peut-eviter", "antimalware-service-executable-processeur-100", "svchost-exe-c-est-quoi-processeur-eleve"],
   },
   {
     slug: "slow-computer-no-obvious-reason",
@@ -363,7 +363,7 @@ export const articles: Article[] = [
         r: "Yes, it's often the single best upgrade for a PC older than five years: startup and program launches several times faster, for about €40 to €70 in parts.",
       },
     ],
-    liens: ["best-free-pc-diagnostic-tools", "slow-pc-startup", "startup-programs-which-ones-to-disable", "disk-100-percent-windows", "windows-11-slow-after-update", "before-buying-a-new-pc", "failing-hard-drive-signs", "windows-11-blue-screen-fix", "ram-full-how-to-read-memory-usage", "before-reformatting-your-pc-what-a-diagnostic-can-save-you", "antimalware-service-executable-high-cpu"],
+    liens: ["best-free-pc-diagnostic-tools", "slow-pc-startup", "startup-programs-which-ones-to-disable", "disk-100-percent-windows", "windows-11-slow-after-update", "before-buying-a-new-pc", "failing-hard-drive-signs", "windows-11-blue-screen-fix", "ram-full-how-to-read-memory-usage", "before-reformatting-your-pc-what-a-diagnostic-can-save-you", "antimalware-service-executable-high-cpu", "svchost-exe-what-is-it-high-cpu"],
   },
 
   // -------------------------------------------------------------------
@@ -427,6 +427,7 @@ export const articles: Article[] = [
         items: [
           "TiWorker ou TrustedInstaller : installation d'une mise à jour Windows.",
           "MsMpEng : analyse antivirus de Microsoft Defender ([pourquoi il monte si haut](/blog/antimalware-service-executable-processeur-100)).",
+          "svchost ou Hôte de service : un service de Windows ([comment savoir lequel](/blog/svchost-exe-c-est-quoi-processeur-eleve)).",
           "SearchIndexer : indexation de vos fichiers pour la recherche.",
           "OneDrive ou Dropbox : synchronisation de vos fichiers.",
         ],
@@ -547,7 +548,7 @@ export const articles: Article[] = [
         r: "Nyctale trouve la cause et aide à la corriger quand elle est logicielle : fermer un programme bloqué, régler le navigateur, repasser en mode Équilibré. Quand la cause est physique, il vous le dit franchement : aucun logiciel ne remplace un dépoussiérage.",
       },
     ],
-    liens: ["temperature-normale-processeur-carte-graphique", "ecran-bleu-windows-11", "pc-qui-rame-sans-raison", "meilleurs-logiciels-gratuits-diagnostic-pc", "avant-dacheter-un-pc-neuf", "pc-qui-redemarre-tout-seul", "pc-qui-freeze-materiel-ou-logiciel"],
+    liens: ["temperature-normale-processeur-carte-graphique", "ecran-bleu-windows-11", "pc-qui-rame-sans-raison", "meilleurs-logiciels-gratuits-diagnostic-pc", "avant-dacheter-un-pc-neuf", "pc-qui-redemarre-tout-seul", "pc-qui-freeze-materiel-ou-logiciel", "svchost-exe-c-est-quoi-processeur-eleve"],
   },
   {
     slug: "fan-that-never-stops-spinning",
@@ -607,6 +608,7 @@ export const articles: Article[] = [
         items: [
           "TiWorker or TrustedInstaller: a Windows update being installed.",
           "MsMpEng: a Microsoft Defender antivirus scan ([why it climbs so high](/blog/antimalware-service-executable-high-cpu)).",
+          "svchost or Service Host: a Windows service ([how to find out which one](/blog/svchost-exe-what-is-it-high-cpu)).",
           "SearchIndexer: your files being indexed for search.",
           "OneDrive or Dropbox: your files being synced.",
         ],
@@ -723,7 +725,7 @@ export const articles: Article[] = [
         r: "Nyctale finds the cause and helps fix it when it's software: closing a stuck program, adjusting the browser, switching back to Balanced mode. When the cause is physical, it tells you plainly: no software replaces a good dusting.",
       },
     ],
-    liens: ["normal-cpu-gpu-temperatures", "windows-11-blue-screen-fix", "slow-computer-no-obvious-reason", "best-free-pc-diagnostic-tools", "before-buying-a-new-pc", "pc-restarts-by-itself", "pc-freezes-hardware-or-software"],
+    liens: ["normal-cpu-gpu-temperatures", "windows-11-blue-screen-fix", "slow-computer-no-obvious-reason", "best-free-pc-diagnostic-tools", "before-buying-a-new-pc", "pc-restarts-by-itself", "pc-freezes-hardware-or-software", "svchost-exe-what-is-it-high-cpu"],
   },
 
   // -------------------------------------------------------------------

@@ -143,6 +143,11 @@ export const CTA_ARTICLES: Record<string, CtaArticle> = {
     texte:
       "En 19 secondes, Nyctale regarde ce que sfc ne vérifie pas : le disque, la mémoire, les arrêts brutaux et les programmes au démarrage. Il ne remplace pas DISM ni sfc.",
   },
+  "svchost-exe-c-est-quoi-processeur-eleve": {
+    titre: "Aucun service ne sort du lot et le PC rame ?",
+    texte:
+      "En 19 secondes, Nyctale regarde le disque, la mémoire, la chaleur et les programmes au démarrage. Il ne remplace pas le Gestionnaire des tâches pour nommer un service.",
+  },
   // --- EN ---
   "fan-that-never-stops-spinning": {
     titre: "Dust or a program running in the background?",
@@ -273,5 +278,10 @@ export const CTA_ARTICLES: Record<string, CtaArticle> = {
     titre: "sfc finds nothing and the PC is still slow?",
     texte:
       "In 19 seconds Nyctale checks what sfc does not: the drive, memory, abrupt shutdowns and startup programs. It does not replace DISM or sfc.",
+  },
+  "svchost-exe-what-is-it-high-cpu": {
+    titre: "No service stands out and the PC is slow?",
+    texte:
+      "In 19 seconds Nyctale checks the drive, memory, heat and startup programs. It does not replace Task Manager for naming a service.",
   },
 };

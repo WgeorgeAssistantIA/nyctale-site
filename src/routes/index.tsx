@@ -1037,7 +1037,7 @@ export function Home({ forceLang }: { forceLang?: Lang } = {}) {
                 </Button>
               </a>
               <a
-                href="https://github.com/WgeorgeAssistantIA/nyctale-downloads/releases/download/v1.0.8/Nyctale-Portable-1.0.8.zip"
+                href="https://github.com/WgeorgeAssistantIA/nyctale-downloads/releases/download/v1.0.9/Nyctale-Portable-1.0.9.zip"
                 className="mt-2 block py-2 text-center text-xs text-muted-foreground underline hover:text-foreground"
                 onClick={trackPortableDownload}
               >

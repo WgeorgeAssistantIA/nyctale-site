@@ -2553,6 +2553,7 @@ export const seoEnArticles: Article[] = [
     excerpt: "svchost.exe runs Windows services, and seeing a hundred of them is normal. How to find which one is using the processor, and how to spot a fake.",
     image: { src: "/images/blog/nyctale-svchost-en.jpg", alt: "Readings on a quiet laptop over five minutes: 98 svchost processes open, 43 did some work, 1.3% of the processor in total; the inventory service peaked at 10.9%, Windows Update peaked at 9.6% during a search" },
     date: "2026-12-30",
+    updated: "2026-12-31",
     readMin: 7,
     blocks: [
       { type: "p", text: "svchost.exe is part of Windows, not a virus. It acts as a shell for services: Windows Update, networking, sound, the firewall. Seeing dozens of them, even a hundred, is normal. So is a few minutes of activity. If it keeps the processor busy without stopping, the name svchost tells you nothing: the real question is which service is working inside it." },
@@ -2604,7 +2605,7 @@ export const seoEnArticles: Article[] = [
       ] },
       { type: "p", text: "Do not jump to conclusions if a tool does not show the location. Without administrator rights, Windows hid the path of 92 of our 100 svchost processes, all of them legitimate: that is a protection, not a sign of infection. If you have serious doubts, run a full scan with your antivirus. And if the greedy process is called MsMpEng rather than svchost, it is the antivirus itself: see [Antimalware Service Executable at 100%](/blog/antimalware-service-executable-high-cpu)." },
       { type: "h2", text: "What does Nyctale see of svchost?" },
-      { type: "p", text: "Not much, and Task Manager does better on this particular point. Without administrator rights, Windows does not let the scan read the processor time of most svchost processes. With those rights, it can report that a svchost is keeping a core busy during the measurement, but not which service it holds: follow the steps above in that case. Where [the free scan](/) helps more is when no service stands out and the PC is slow anyway: drive, memory, heat, startup programs. Our guide on [a slow computer with no obvious reason](/blog/slow-computer-no-obvious-reason) follows the same order." },
+      { type: "p", text: "Since version 1.0.9, when run with administrator rights, the scan reports a svchost that is keeping a core busy during the measurement and gives, when Windows allows it, the name of the service involved. If it is updates, it says so and advises you to wait. Without those rights, Windows does not let it read the processor time of most svchost processes: follow the steps above in that case. Where [the free scan](/) helps more is when no service stands out and the PC is slow anyway: drive, memory, heat, startup programs. Our guide on [a slow computer with no obvious reason](/blog/slow-computer-no-obvious-reason) follows the same order." },
       { type: "h2", text: "Conclusion: look for the service, not svchost" },
       { type: "p", text: "Plenty of svchost processes is normal. So is a peak lasting a few seconds or a few minutes. If the load lasts, sort by CPU, read the name of the service, restart, and act on that service only. Everything else, such as deleting svchost.exe, blocking it or ending it at random, creates more problems than it solves." },
     ],

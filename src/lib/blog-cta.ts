@@ -52,7 +52,7 @@ export const CTA_ARTICLES: Record<string, CtaArticle> = {
   "temperature-normale-processeur-carte-graphique": {
     titre: "Votre PC chauffe-t-il trop ?",
     texte:
-      "Nyctale relève la température et la charge en 19 secondes, et vous dit si c'est normal pour votre machine ou si un nettoyage s'impose.",
+      "Nyctale ne lit aucun capteur, mais repère en 19 secondes ce que la chaleur laisse derrière elle : un processeur qui se bride, un programme qui l'occupe. Il vous dit si c'est un réglage ou un nettoyage.",
   },
   "pc-qui-rame-sans-raison": {
     titre: "Il y a toujours une raison. Trouvez la vôtre.",
@@ -192,7 +192,7 @@ export const CTA_ARTICLES: Record<string, CtaArticle> = {
   "normal-cpu-gpu-temperatures": {
     titre: "Is your PC running too hot?",
     texte:
-      "Nyctale checks temperature and load in 19 seconds and tells you whether it is normal for your machine or a clean-out is due.",
+      "Nyctale reads no sensor, but in 19 seconds it spots what heat leaves behind: a processor slowing itself down, a program keeping it busy. It tells you whether it is a setting or a clean-out.",
   },
   "slow-computer-no-obvious-reason": {
     titre: "There is always a reason. Find yours.",

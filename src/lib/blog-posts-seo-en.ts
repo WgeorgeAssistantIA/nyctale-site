@@ -1329,6 +1329,27 @@ export const seoEnArticles: Article[] = [
       },
       {
         type: "h2",
+        text: "What is the average CPU temperature?"
+      },
+      {
+        type: "p",
+        text: "If you want an order of magnitude before measuring, here are the ranges most often observed on a healthy PC in a room at around 20 to 25°C. They are typical values, not a manufacturer standard: your model can sit a little outside them and be perfectly fine."
+      },
+      {
+        type: "ul",
+        items: [
+          "At idle (desktop open, nothing running): usually around 30 to 50°C, a little more on a thin laptop.",
+          "Under an ordinary load (browsing, office work, video): usually around 50 to 70°C.",
+          "Under heavy, sustained load (games, video export): around 70 to 85°C is common on a desktop; a thin laptop often reaches 85 to 95°C.",
+          "Close to your model's maximum, or high while nothing is running: that is the case to investigate, with the method below."
+        ]
+      },
+      {
+        type: "p",
+        text: "Some recent processors are designed to go up to their limit whenever the cooling allows: AMD has said, for example, that its Ryzen 7000 desktop processors running at 95°C under full load is intended behaviour. An average therefore tells you little on its own; what counts is whether the temperature falls after the effort and whether the PC keeps its speed."
+      },
+      {
+        type: "h2",
         text: "How do you measure CPU and GPU temperature?"
       },
       {
@@ -1445,7 +1466,7 @@ export const seoEnArticles: Article[] = [
     faq: [
       {
         q: "What is a normal processor temperature?",
-        r: "There is no single value: it depends on the model, the load and the cooling. Compare your reading with the maximum temperature on your model's page, and above all check that the temperature falls after the effort."
+        r: "There is no single value: it depends on the model, the load and the cooling. As an order of magnitude, a healthy PC usually sits around 30 to 50°C at idle and 70 to 85°C under heavy load, and a thin laptop often goes higher. Compare your reading with the maximum temperature on your model's page, and above all check that the temperature falls after the effort."
       },
       {
         q: "Why does my PC slow down when it heats up?",
